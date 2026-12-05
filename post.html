@@ -1,71 +1,74 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Article — Mahmoud Hamed</title>
+  <title>Writing | Mahmoud Hamed</title>
+  <meta name="description" content="An article by Mahmoud Hamed.">
+  <meta name="theme-color" content="#f3f5f8">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dev-mahmoudhamed.github.io/post.html">
+  <meta property="og:title" content="Writing | Mahmoud Hamed">
+  <meta property="og:description" content="An article by Mahmoud Hamed.">
+  <meta property="og:image" content="https://dev-mahmoudhamed.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      var t = localStorage.getItem('mh-theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <script>(function(){var t;try{t=localStorage.getItem('mh-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-dot" aria-hidden="true"></span>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Mahmoud Hamed, home">
+        <span class="brand-mark" aria-hidden="true">MH</span>
         <span>Mahmoud Hamed</span>
       </a>
-
       <div class="nav-right">
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a class="active" href="blog.html">Writing</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html#work">Work</a>
           <a href="index.html#projects">Projects</a>
+          <a href="blog.html" aria-current="page">Writing</a>
           <a href="books.html">Books</a>
           <a href="cv.html">CV</a>
         </nav>
-
         <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="icon-moon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="container" id="articleContainer">
-    <article>
-      <header class="article-header">
-        <a class="back-link" href="blog.html">&larr; All writing</a>
-        <h1 class="article-title" id="articleTitle">Loading...</h1>
-        <div class="article-meta">
-          <span id="articleDate"></span>
-          <span>&middot;</span>
-          <span id="articleReadTime"></span>
-          <div class="row-tags" id="articleTags" style="margin-top:0;"></div>
-        </div>
-      </header>
-
-      <div class="prose" id="articleBody"></div>
+  <main id="main" class="wrap">
+    <article class="article" id="article">
+      <a class="back-link" href="blog.html">All writing</a>
+      <h1 class="article-title" id="articleTitle">Loading post</h1>
+      <div class="article-meta" id="articleMeta">
+        <time id="articleDate"></time>
+        <span id="articleReadTime"></span>
+        <span class="post-tags" id="articleTags"></span>
+      </div>
+      <div class="prose" id="articleBody">
+        <noscript><p>This page needs JavaScript to show the post. <a href="blog.html">Go back to all writing.</a></p></noscript>
+      </div>
     </article>
-
-    <nav class="post-nav" id="postNav" aria-label="Adjacent posts"></nav>
+    <nav class="post-nav" id="postNav" aria-label="More posts"></nav>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Mahmoud Hamed</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="blog.html">Writing</a>
-        <a href="cv.html">CV</a>
-      </div>
+    <div class="wrap footer-inner">
+      <span>&copy; <span data-year>2026</span> Mahmoud Hamed</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/dev-mahmoudhamed" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.goodreads.com/dev_mahmoudhamed" target="_blank" rel="noopener">Goodreads</a>
+        <a href="mailto:dev.mahmoudhamed@gmail.com">Email</a>
+      </nav>
     </div>
   </footer>
 

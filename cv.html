@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mahmoud Hamed - Full-Stack Developer (CV)</title>
+<title>CV | Mahmoud Hamed</title>
+<meta name="description" content="CV of Mahmoud Hamed, full-stack developer working with C#, ASP.NET Core, Angular and Go.">
+<link rel="canonical" href="https://dev-mahmoudhamed.github.io/cv.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 13mm 15mm 13mm 15mm; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #0f172a; }
+  html, body { margin: 0; padding: 0; background: #e3e7ee; }
   body {
     font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
     font-size: 9.1pt;
@@ -25,45 +28,44 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 12px;
-    padding: 12px 24px;
-    background: rgba(15, 23, 42, 0.92);
+    padding: 12px max(16px, calc((100% - 210mm) / 2));
+    background: rgba(243, 245, 248, 0.92);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-    color: #f8fafc;
-    font-size: 13px;
+    border-bottom: 1px solid #d6dbe4;
+    color: #16203a;
+    font-family: 'Geist', 'Segoe UI', sans-serif;
+    font-size: 15px;
   }
-  .toolbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .toolbar strong { font-weight: 700; }
+  .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .t-btn {
     display: inline-flex;
     align-items: center;
     gap: 7px;
     padding: 8px 14px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-family: inherit;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 14px;
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    background: #1e293b;
-    color: #f8fafc;
+    border: 1px solid #b7bfcd;
+    background: transparent;
+    color: #16203a;
   }
-  .t-btn:hover { background: #334155; }
-  .t-btn-primary {
-    background: #38bdf8;
-    border-color: #38bdf8;
-    color: #082f49;
-    font-weight: 600;
-  }
-  .t-btn-primary:hover { background: #7dd3fc; }
+  .t-btn:hover { border-color: #16203a; }
+  .t-btn:focus-visible { outline: 2px solid #16203a; outline-offset: 3px; }
+  .t-btn-primary { background: #16203a; border-color: #16203a; color: #f3f5f8; }
+  .t-btn-primary:hover { opacity: 0.88; }
 
   .sheet {
     max-width: 210mm;
     margin: 24px auto 48px;
     padding: 13mm 15mm;
     background: #fff;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 1px 2px rgba(22, 32, 58, 0.08), 0 18px 40px -12px rgba(22, 32, 58, 0.3);
     border-radius: 6px;
   }
 
@@ -122,10 +124,10 @@
 <body>
 
 <div class="toolbar">
-  <span><strong>Mahmoud Hamed</strong> &middot; Curriculum Vitae</span>
+  <span><strong>Mahmoud Hamed</strong>, CV</span>
   <div class="toolbar-actions">
-    <a class="t-btn" href="index.html">&larr; Back to Portfolio</a>
-    <button class="t-btn t-btn-primary" type="button" onclick="window.print()">Print / Save PDF</button>
+    <a class="t-btn" href="index.html">Back to portfolio</a>
+    <button class="t-btn t-btn-primary" type="button" onclick="window.print()">Print or save as PDF</button>
   </div>
 </div>
 

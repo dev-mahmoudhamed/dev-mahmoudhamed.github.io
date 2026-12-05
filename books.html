@@ -1,165 +1,147 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Books — Mahmoud Hamed</title>
-  <meta name="description" content="Books Mahmoud Hamed read while learning Computer Science, operating systems, databases, .NET, and API design.">
+  <title>Books | Mahmoud Hamed</title>
+  <meta name="description" content="Technical books Mahmoud Hamed has read on operating systems, databases, .NET and API design.">
+  <link rel="canonical" href="https://dev-mahmoudhamed.github.io/books.html">
+  <meta name="theme-color" content="#f3f5f8">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dev-mahmoudhamed.github.io/books.html">
+  <meta property="og:title" content="Books | Mahmoud Hamed">
+  <meta property="og:description" content="Technical books Mahmoud Hamed has read on operating systems, databases, .NET and API design.">
+  <meta property="og:image" content="https://dev-mahmoudhamed.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      var t = localStorage.getItem('mh-theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <script>(function(){var t;try{t=localStorage.getItem('mh-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-dot" aria-hidden="true"></span>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Mahmoud Hamed, home">
+        <span class="brand-mark" aria-hidden="true">MH</span>
         <span>Mahmoud Hamed</span>
       </a>
-
       <div class="nav-right">
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="blog.html">Writing</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html#work">Work</a>
           <a href="index.html#projects">Projects</a>
-          <a class="active" href="books.html">Books</a>
+          <a href="blog.html">Writing</a>
+          <a href="books.html" aria-current="page">Books</a>
           <a href="cv.html">CV</a>
         </nav>
-
         <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="icon-moon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="container container-wide">
-    <section class="intro" style="padding-bottom:24px;">
-      <h1>Books</h1>
-      <p class="intro-bio" style="margin-bottom:0;">
-        Technical books I read while learning Computer Science and building my systems &amp; backend foundation. Also on <a href="https://www.goodreads.com/dev_mahmoudhamed" target="_blank" rel="noopener">Goodreads</a>.
-      </p>
+  <main id="main" class="wrap">
+    <section class="page-intro">
+      <h1 class="page-title">Books</h1>
+      <p>The technical books that built my foundation in systems, databases and .NET, grouped by subject. I track the rest on <a href="https://www.goodreads.com/dev_mahmoudhamed" target="_blank" rel="noopener">Goodreads</a>.</p>
     </section>
 
-    <section class="section">
-      <div class="books-grid">
-        <article class="book-card">
-          <div class="book-cover">
-            <img src="Books/Operating Systems- Three Easy Pieces.jpg" alt="Operating Systems: Three Easy Pieces" loading="lazy">
-          </div>
-          <div class="book-body">
-            <span class="book-cat">Systems &amp; OS</span>
-            <h2>Operating Systems: Three Easy Pieces</h2>
-            <p>Virtualization, concurrency, locks, and persistence from first principles.</p>
-          </div>
-        </article>
+    <section class="shelf" aria-label="Systems and fundamentals">
+      <div class="band-head"><div>
+        <h2 class="band-title">Systems and fundamentals</h2>
+        <p class="band-note">Where the mental models come from.</p>
+      </div></div>
+      <ul class="shelf-books">
+          <li class="book">
+            <div class="book-cover"><img src="Books/Operating%20Systems-%20Three%20Easy%20Pieces.jpg" alt="Cover of Operating Systems: Three Easy Pieces" loading="lazy"></div>
+            <h3>Operating Systems: Three Easy Pieces</h3>
+            <p>Virtualization, concurrency and persistence from first principles. <a href="https://github.com/dev-mahmoudhamed/OSTEP" target="_blank" rel="noopener">My exercise solutions</a>.</p>
+          </li>
+          <li class="book">
+            <div class="book-cover"><img src="Books/Grokking%20Algorithms.jpg" alt="Cover of Grokking Algorithms" loading="lazy"></div>
+            <h3>Grokking Algorithms</h3>
+            <p>An illustrated tour of data structures, graphs and complexity.</p>
+          </li>
+          <li class="book">
+            <div class="book-cover"><img src="Books/Head%20First%20Java-%20A%20Brain-Friendly%20Guide.jpg" alt="Cover of Head First Java" loading="lazy"></div>
+            <h3>Head First Java</h3>
+            <p>Where object-oriented design first clicked for me.</p>
+          </li>
+      </ul>
+    </section>
 
-        <article class="book-card">
-          <div class="book-cover">
-            <img src="Books/Database System Concepts.jpg" alt="Database System Concepts" loading="lazy">
-          </div>
-          <div class="book-body">
-            <span class="book-cat">Databases</span>
-            <h2>Database System Concepts</h2>
-            <p>Relational algebra, query optimization, indexing, and transactions.</p>
-          </div>
-        </article>
+    <section class="shelf" aria-label="Databases">
+      <div class="band-head"><div>
+        <h2 class="band-title">Databases</h2>
+        <p class="band-note">The books behind the 25-minute fix.</p>
+      </div></div>
+      <ul class="shelf-books">
+          <li class="book">
+            <div class="book-cover"><img src="Books/Database%20System%20Concepts.jpg" alt="Cover of Database System Concepts" loading="lazy"></div>
+            <h3>Database System Concepts</h3>
+            <p>Relational algebra, indexing, query optimization and transactions.</p>
+          </li>
+          <li class="book">
+            <div class="book-cover"><img src="Books/T-SQL%20Fundamentals.jpg" alt="Cover of T-SQL Fundamentals" loading="lazy"></div>
+            <h3>T-SQL Fundamentals</h3>
+            <p>Set-based thinking, joins and window functions in SQL Server.</p>
+          </li>
+      </ul>
+    </section>
 
-        <article class="book-card">
-          <div class="book-cover">
-            <img src="Books/T-SQL Fundamentals.jpg" alt="T-SQL Fundamentals" loading="lazy">
-          </div>
-          <div class="book-body">
-            <span class="book-cat">SQL Server</span>
-            <h2>T-SQL Fundamentals</h2>
-            <p>Set-based thinking, window functions, joins, and SQL Server querying.</p>
-          </div>
-        </article>
+    <section class="shelf" aria-label=".NET and APIs">
+      <div class="band-head"><div>
+        <h2 class="band-title">.NET and APIs</h2>
+        <p class="band-note">What I use every working day.</p>
+      </div></div>
+      <ul class="shelf-books">
+          <li class="book">
+            <div class="book-cover"><img src="Books/ASP.NET%20Core%20in%20Action%2C%20Second%20Edition.png" alt="Cover of ASP.NET Core in Action, 2nd edition" loading="lazy"></div>
+            <h3>ASP.NET Core in Action, 2nd edition</h3>
+            <p>Middleware, dependency injection, EF Core and production APIs.</p>
+          </li>
+          <li class="book">
+            <div class="book-cover"><img src="Books/CSharp_9.0%20in%20a%20Nutshell.jpg" alt="Cover of C# 9.0 in a Nutshell" loading="lazy"></div>
+            <h3>C# 9.0 in a Nutshell</h3>
+            <p>The C# type system, LINQ, async and the CLR in depth.</p>
+          </li>
+          <li class="book">
+            <div class="book-cover"><img src="Books/Designing%20Web%20APIs.jpg" alt="Cover of Designing Web APIs" loading="lazy"></div>
+            <h3>Designing Web APIs</h3>
+            <p>Practical patterns for APIs other developers enjoy using.</p>
+          </li>
+      </ul>
+    </section>
 
-        <article class="book-card">
-          <div class="book-cover">
-            <img src="Books/ASP.NET Core in Action, Second Edition.png" alt="ASP.NET Core in Action, Second Edition" loading="lazy">
-          </div>
-          <div class="book-body">
-            <span class="book-cat">.NET Backend</span>
-            <h2>ASP.NET Core in Action (2nd Ed.)</h2>
-            <p>Middleware pipelines, DI, EF Core, security, and production APIs.</p>
-          </div>
-        </article>
-
-        <article class="book-card">
-          <div class="book-cover">
-            <img src="Books/CSharp_9.0 in a Nutshell.jpg" alt="C# 9.0 in a Nutshell" loading="lazy">
-          </div>
-          <div class="book-body">
-            <span class="book-cat">C# Reference</span>
-            <h2>C# 9.0 in a Nutshell</h2>
-            <p>Deep dive into the C# type system, LINQ, async/await, and CLR internals.</p>
-          </div>
-        </article>
-
-        <article class="book-card">
-          <div class="book-cover">
-            <img src="Books/Designing Web APIs.jpg" alt="Designing Web APIs" loading="lazy">
-          </div>
-          <div class="book-body">
-            <span class="book-cat">Architecture</span>
-            <h2>Designing Web APIs</h2>
-            <p>Practical patterns for building developer-friendly, resilient APIs.</p>
-          </div>
-        </article>
-
-        <article class="book-card">
-          <div class="book-cover">
-            <img src="Books/Grokking Algorithms.jpg" alt="Grokking Algorithms" loading="lazy">
-          </div>
-          <div class="book-body">
-            <span class="book-cat">Algorithms</span>
-            <h2>Grokking Algorithms</h2>
-            <p>Illustrated introduction to data structures, graphs, and complexity.</p>
-          </div>
-        </article>
-
-        <article class="book-card">
-          <div class="book-cover">
-            <img src="Books/Eloquent_JavaScript.jpg" alt="Eloquent JavaScript" loading="lazy">
-          </div>
-          <div class="book-body">
-            <span class="book-cat">JavaScript</span>
-            <h2>Eloquent JavaScript</h2>
-            <p>Functional patterns, async programming, and browser internals.</p>
-          </div>
-        </article>
-
-        <article class="book-card">
-          <div class="book-cover">
-            <img src="Books/Head First Java- A Brain-Friendly Guide.jpg" alt="Head First Java" loading="lazy">
-          </div>
-          <div class="book-body">
-            <span class="book-cat">OOP Foundations</span>
-            <h2>Head First Java</h2>
-            <p>Where object-oriented design and core programming intuition started.</p>
-          </div>
-        </article>
-      </div>
+    <section class="shelf" aria-label="JavaScript">
+      <div class="band-head"><div>
+        <h2 class="band-title">JavaScript</h2>
+        <p class="band-note">The language under Angular.</p>
+      </div></div>
+      <ul class="shelf-books">
+          <li class="book">
+            <div class="book-cover"><img src="Books/Eloquent_JavaScript.jpg" alt="Cover of Eloquent JavaScript" loading="lazy"></div>
+            <h3>Eloquent JavaScript</h3>
+            <p>Functional patterns, async programming and how the browser works.</p>
+          </li>
+      </ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container container-wide footer-inner">
-      <span>Mahmoud Hamed</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="blog.html">Writing</a>
-        <a href="cv.html">CV</a>
-      </div>
+    <div class="wrap footer-inner">
+      <span>&copy; <span data-year>2026</span> Mahmoud Hamed</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/dev-mahmoudhamed" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.goodreads.com/dev_mahmoudhamed" target="_blank" rel="noopener">Goodreads</a>
+        <a href="mailto:dev.mahmoudhamed@gmail.com">Email</a>
+      </nav>
     </div>
   </footer>
 

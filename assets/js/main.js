@@ -1,35 +1,44 @@
 (() => {
   const root = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Theme Toggle
-  const savedTheme = localStorage.getItem('mh-theme') || 'dark';
-  root.setAttribute('data-theme', savedTheme);
+  /* ------------------------------------------------------------------
+     Theme: saved choice wins, otherwise follow the system.
+     (The initial value is set by an inline script in <head> to avoid a flash.)
+     ------------------------------------------------------------------ */
+  const storage = {
+    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+    set(key, val) { try { localStorage.setItem(key, val); } catch { /* private mode */ } },
+  };
 
-  const syncThemeIcons = (theme) => {
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const applyTheme = (theme) => {
+    root.setAttribute('data-theme', theme);
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#0e1526' : '#f3f5f8');
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-      const sun = btn.querySelector('.icon-sun');
-      const moon = btn.querySelector('.icon-moon');
-      if (sun && moon) {
-        sun.style.display = theme === 'dark' ? 'block' : 'none';
-        moon.style.display = theme === 'light' ? 'block' : 'none';
-      }
       btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     });
   };
 
-  syncThemeIcons(savedTheme);
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      localStorage.setItem('mh-theme', next);
-      syncThemeIcons(next);
+      applyTheme(next);
+      storage.set('mh-theme', next);
     });
   });
 
-  // 2. Toast + Copy
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (!storage.get('mh-theme')) applyTheme(e.matches ? 'dark' : 'light');
+  });
+
+  /* ------------------------------------------------------------------
+     Toast + copy to clipboard
+     ------------------------------------------------------------------ */
   const toastEl = document.getElementById('toast');
-  let toastTimer = null;
+  let toastTimer;
   const showToast = (msg) => {
     if (!toastEl) return;
     toastEl.textContent = msg;
@@ -39,224 +48,286 @@
   };
 
   document.addEventListener('click', async (e) => {
-    const copyBtn = e.target.closest('[data-copy]');
-    if (!copyBtn) return;
+    const btn = e.target.closest('[data-copy]');
+    if (!btn) return;
     e.preventDefault();
-    const val = copyBtn.dataset.copy;
+    const value = btn.dataset.copy;
+    const label = btn.dataset.copyLabel || 'Copied';
     try {
-      await navigator.clipboard.writeText(val);
-      showToast(`Copied: ${val}`);
+      await navigator.clipboard.writeText(value);
+      showToast(label);
     } catch {
-      showToast(val);
+      showToast('Copy failed. Select the text and copy it manually.');
     }
   });
 
-  // 3. Markdown Helpers
+  /* ------------------------------------------------------------------
+     Helpers
+     ------------------------------------------------------------------ */
   const escapeHtml = (str) =>
-    str
+    String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
 
-  const formatDate = (iso) => {
+  const formatDate = (iso, opts = { year: 'numeric', month: 'short', day: 'numeric' }) => {
     const d = new Date(`${iso}T00:00:00`);
-    if (Number.isNaN(d.getTime())) return iso;
-    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-GB', opts);
   };
 
   const readingTime = (md) => {
     const words = (md || '').trim().split(/\s+/).filter(Boolean).length;
-    return `${Math.max(1, Math.round(words / 200))} min read`;
+    return `${Math.max(1, Math.ceil(words / 220))} min read`;
   };
 
+  /* ------------------------------------------------------------------
+     Tiny Markdown renderer (headings, paragraphs, lists, quotes, code)
+     ------------------------------------------------------------------ */
   const inlineMd = (text) => {
-    let s = escapeHtml(text);
-    // Inline code first
-    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
-    // Links [label](url)
-    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|[^\s)]+)\)/g, (_, label, url) => {
-      const ext = url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+    const codes = [];
+    let s = escapeHtml(text).replace(/`([^`]+)`/g, (_, c) => {
+      codes.push(c);
+      return `\u0000${codes.length - 1}\u0000`;
+    });
+    s = s.replace(/\[([^\]]+)\]\(([^\s)]+)\)/g, (_, label, url) => {
+      const ext = /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : '';
       return `<a href="${url}"${ext}>${label}</a>`;
     });
-    // Bold & Italic
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-    return s;
+    s = s.replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
+    return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[Number(i)]}</code>`);
   };
+
+  const isBlockStart = (line) => /^(```|#{2,3}\s|>\s?|[-*]\s+|\d+\.\s+)/.test(line.trim());
 
   const renderMarkdown = (md) => {
     const lines = (md || '').replace(/\r\n/g, '\n').trim().split('\n');
-    const html = [];
+    const out = [];
     let i = 0;
 
     while (i < lines.length) {
       const line = lines[i];
+      const t = line.trim();
 
-      // Fenced code block
-      if (line.trim().startsWith('```')) {
-        const lang = line.trim().slice(3).trim() || 'code';
-        const codeLines = [];
+      if (!t) { i++; continue; }
+
+      if (t.startsWith('```')) {
+        const lang = t.slice(3).trim();
+        const code = [];
         i++;
-        while (i < lines.length && !lines[i].trim().startsWith('```')) {
-          codeLines.push(lines[i]);
-          i++;
-        }
-        i++; // skip closing ```
-        const rawCode = codeLines.join('\n');
-        html.push(
-          `<div class="code-wrap"><div class="code-bar"><span>${escapeHtml(lang)}</span><button class="copy-btn" type="button" data-copy="${escapeHtml(rawCode)}">Copy</button></div><pre><code>${escapeHtml(rawCode)}</code></pre></div>`
+        while (i < lines.length && !lines[i].trim().startsWith('```')) code.push(lines[i++]);
+        i++;
+        const raw = code.join('\n');
+        out.push(
+          `<div class="code"><div class="code-bar"><span>${escapeHtml(lang || 'code')}</span>` +
+          `<button class="copy-btn" type="button" data-copy="${escapeHtml(raw)}" data-copy-label="Code copied">Copy</button></div>` +
+          `<pre><code>${escapeHtml(raw)}</code></pre></div>`
         );
         continue;
       }
 
-      if (!line.trim()) {
+      const h = t.match(/^(#{2,3})\s+(.*)$/);
+      if (h) {
+        out.push(`<h${h[1].length}>${inlineMd(h[2])}</h${h[1].length}>`);
         i++;
         continue;
       }
 
-      // Headings
-      const hMatch = line.match(/^(#{2,3})\s+(.*)$/);
-      if (hMatch) {
-        const level = hMatch[1].length;
-        html.push(`<h${level}>${inlineMd(hMatch[2])}</h${level}>`);
-        i++;
+      if (/^>\s?/.test(t)) {
+        const q = [];
+        while (i < lines.length && /^>\s?/.test(lines[i].trim())) q.push(lines[i++].trim().replace(/^>\s?/, ''));
+        out.push(`<blockquote><p>${inlineMd(q.join(' '))}</p></blockquote>`);
         continue;
       }
 
-      // Blockquote
-      if (line.trim().startsWith('> ')) {
-        const quoteLines = [];
-        while (i < lines.length && lines[i].trim().startsWith('> ')) {
-          quoteLines.push(lines[i].trim().slice(2));
-          i++;
-        }
-        html.push(`<blockquote><p>${inlineMd(quoteLines.join(' '))}</p></blockquote>`);
-        continue;
-      }
-
-      // Unordered list
-      if (/^[-*]\s+/.test(line.trim())) {
+      const listType = /^[-*]\s+/.test(t) ? 'ul' : /^\d+\.\s+/.test(t) ? 'ol' : null;
+      if (listType) {
+        const re = listType === 'ul' ? /^[-*]\s+/ : /^\d+\.\s+/;
         const items = [];
-        while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
-          items.push(`<li>${inlineMd(lines[i].trim().replace(/^[-*]\s+/, ''))}</li>`);
-          i++;
+        while (i < lines.length && re.test(lines[i].trim())) {
+          items.push(`<li>${inlineMd(lines[i++].trim().replace(re, ''))}</li>`);
         }
-        html.push(`<ul>${items.join('')}</ul>`);
+        out.push(`<${listType}>${items.join('')}</${listType}>`);
         continue;
       }
 
-      // Paragraph
       const para = [];
-      while (
-        i < lines.length &&
-        lines[i].trim() &&
-        !lines[i].trim().startsWith('```') &&
-        !/^#{2,3}\s+/.test(lines[i]) &&
-        !lines[i].trim().startsWith('> ') &&
-        !/^[-*]\s+/.test(lines[i].trim())
-      ) {
-        para.push(lines[i].trim());
-        i++;
-      }
-      html.push(`<p>${inlineMd(para.join(' '))}</p>`);
+      while (i < lines.length && lines[i].trim() && !isBlockStart(lines[i])) para.push(lines[i++].trim());
+      out.push(`<p>${inlineMd(para.join(' '))}</p>`);
     }
 
-    return html.join('\n');
+    return out.join('\n');
   };
 
-  // 4. Render Blog Lists (Home & Blog Page)
-  const posts = Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [];
+  /* ------------------------------------------------------------------
+     Writing lists (home + writing page)
+     ------------------------------------------------------------------ */
+  const posts = (Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [])
+    .slice()
+    .sort((a, b) => (a.date < b.date ? 1 : -1));
 
-  const createPostRow = (post) => {
-    const a = document.createElement('a');
-    a.className = 'list-row';
-    a.href = `post.html?slug=${encodeURIComponent(post.slug)}`;
+  const postRow = (post) => {
+    const li = document.createElement('li');
+    li.className = 'post-row';
     const tags = (post.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
-    a.innerHTML = `
-      <div class="row-top">
-        <span class="row-title">${escapeHtml(post.title)}</span>
-        <span class="row-date">${formatDate(post.date)} &middot; ${readingTime(post.content)}</span>
-      </div>
-      <p class="row-desc">${escapeHtml(post.summary)}</p>
-      ${tags ? `<div class="row-tags">${tags}</div>` : ''}
-    `;
-    return a;
+    li.innerHTML = `
+      <a href="post.html?slug=${encodeURIComponent(post.slug)}">
+        <time class="post-date" datetime="${escapeHtml(post.date)}">${formatDate(post.date, { year: 'numeric', month: 'short' })}</time>
+        <span>
+          <span class="post-title">${escapeHtml(post.title)}</span>
+          <span class="post-summary">${escapeHtml(post.summary)}</span>
+          ${tags ? `<span class="post-tags">${tags}</span>` : ''}
+        </span>
+      </a>`;
+    return li;
   };
 
   const recentEl = document.getElementById('recentPosts');
-  if (recentEl) {
-    posts.slice(0, 3).forEach((p) => recentEl.appendChild(createPostRow(p)));
-  }
+  if (recentEl) posts.slice(0, 3).forEach((p) => recentEl.appendChild(postRow(p)));
 
-  const blogListEl = document.getElementById('blogList');
-  const tagFiltersEl = document.getElementById('tagFilters');
-  if (blogListEl) {
-    let activeTag = 'All';
-    const allTags = ['All', ...new Set(posts.flatMap((p) => p.tags || []))];
+  const listEl = document.getElementById('postList');
+  const filtersEl = document.getElementById('tagFilters');
+  if (listEl) {
+    const tags = ['All', ...new Set(posts.flatMap((p) => p.tags || []))];
+    const params = new URLSearchParams(location.search);
+    let active = tags.includes(params.get('tag')) ? params.get('tag') : 'All';
 
-    const renderBlogList = () => {
-      blogListEl.innerHTML = '';
-      const filtered = activeTag === 'All' ? posts : posts.filter((p) => (p.tags || []).includes(activeTag));
-      filtered.forEach((p) => blogListEl.appendChild(createPostRow(p)));
+    const render = () => {
+      listEl.innerHTML = '';
+      const shown = active === 'All' ? posts : posts.filter((p) => (p.tags || []).includes(active));
+      if (!shown.length) {
+        listEl.innerHTML = '<li class="empty">No posts with this topic yet. Pick another topic above.</li>';
+        return;
+      }
+      shown.forEach((p) => listEl.appendChild(postRow(p)));
     };
 
-    if (tagFiltersEl) {
-      allTags.forEach((tag) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `filter-pill${tag === 'All' ? ' active' : ''}`;
-        btn.textContent = tag;
-        btn.addEventListener('click', () => {
-          activeTag = tag;
-          tagFiltersEl.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
-          renderBlogList();
+    if (filtersEl) {
+      tags.forEach((tag) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'filter';
+        b.textContent = tag;
+        b.setAttribute('aria-pressed', String(tag === active));
+        b.addEventListener('click', () => {
+          active = tag;
+          filtersEl.querySelectorAll('.filter').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          const url = new URL(location.href);
+          if (tag === 'All') url.searchParams.delete('tag');
+          else url.searchParams.set('tag', tag);
+          history.replaceState(null, '', url);
+          render();
         });
-        tagFiltersEl.appendChild(btn);
+        filtersEl.appendChild(b);
       });
     }
-
-    renderBlogList();
+    render();
   }
 
-  // 5. Single Post Reader
-  const articleEl = document.getElementById('articleContainer');
+  /* ------------------------------------------------------------------
+     Single post
+     ------------------------------------------------------------------ */
+  const articleEl = document.getElementById('article');
   if (articleEl) {
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get('slug');
+    const slug = new URLSearchParams(location.search).get('slug');
     const idx = posts.findIndex((p) => p.slug === slug);
-    const post = idx >= 0 ? posts[idx] : posts[0];
+    const post = posts[idx];
+    const $ = (id) => document.getElementById(id);
 
-    if (post) {
-      document.title = `${post.title} — Mahmoud Hamed`;
-      document.getElementById('articleTitle').textContent = post.title;
-      document.getElementById('articleDate').textContent = formatDate(post.date);
-      document.getElementById('articleReadTime').textContent = readingTime(post.content);
+    if (!post) {
+      document.title = 'Post not found | Mahmoud Hamed';
+      $('articleTitle').textContent = 'This post does not exist';
+      $('articleMeta').hidden = true;
+      $('articleBody').innerHTML = '<p>The link may be old or mistyped. <a href="blog.html">Browse all writing</a> instead.</p>';
+    } else {
+      document.title = `${post.title} | Mahmoud Hamed`;
+      const desc = document.querySelector('meta[name="description"]');
+      if (desc) desc.setAttribute('content', post.summary);
+      $('articleTitle').textContent = post.title;
+      $('articleDate').textContent = formatDate(post.date, { year: 'numeric', month: 'long', day: 'numeric' });
+      $('articleDate').setAttribute('datetime', post.date);
+      $('articleReadTime').textContent = readingTime(post.content);
+      $('articleTags').innerHTML = (post.tags || [])
+        .map((t) => `<a class="tag" href="blog.html?tag=${encodeURIComponent(t)}">${escapeHtml(t)}</a>`)
+        .join('');
+      $('articleBody').innerHTML = renderMarkdown(post.content);
 
-      const tagsWrap = document.getElementById('articleTags');
-      if (tagsWrap) {
-        tagsWrap.innerHTML = (post.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
-      }
-
-      document.getElementById('articleBody').innerHTML = renderMarkdown(post.content);
-
-      const navWrap = document.getElementById('postNav');
-      if (navWrap) {
-        const currentIdx = posts.indexOf(post);
-        const prev = posts[currentIdx + 1];
-        const next = posts[currentIdx - 1];
-        navWrap.innerHTML = '';
-
-        if (next) {
-          navWrap.innerHTML += `<a class="post-nav-card" href="post.html?slug=${encodeURIComponent(next.slug)}"><span class="post-nav-label">&larr; Newer</span><span class="post-nav-title">${escapeHtml(next.title)}</span></a>`;
-        } else {
-          navWrap.innerHTML += '<div></div>';
-        }
-
-        if (prev) {
-          navWrap.innerHTML += `<a class="post-nav-card" style="text-align:right" href="post.html?slug=${encodeURIComponent(prev.slug)}"><span class="post-nav-label">Older &rarr;</span><span class="post-nav-title">${escapeHtml(prev.title)}</span></a>`;
-        }
-      }
+      const nav = $('postNav');
+      const newer = posts[idx - 1];
+      const older = posts[idx + 1];
+      nav.innerHTML =
+        (newer ? `<a class="newer" href="post.html?slug=${encodeURIComponent(newer.slug)}"><small>Newer</small><b>${escapeHtml(newer.title)}</b></a>` : '') +
+        (older ? `<a class="older" href="post.html?slug=${encodeURIComponent(older.slug)}"><small>Older</small><b>${escapeHtml(older.title)}</b></a>` : '');
     }
   }
+
+  /* ------------------------------------------------------------------
+     The race: 25 min vs 20 s, replayed at 250x
+     ------------------------------------------------------------------ */
+  const race = document.getElementById('race');
+  if (race) {
+    const BEFORE = 25 * 60; // seconds
+    const AFTER = 20;
+    const SPEED = 250;
+    const bars = { before: race.querySelector('.lane-before .bar'), after: race.querySelector('.lane-after .bar') };
+    const clocks = { before: race.querySelector('.lane-before .clock'), after: race.querySelector('.lane-after .clock') };
+    const btn = race.querySelector('.race-btn');
+    const live = race.querySelector('[data-race-status]');
+    let frame = 0;
+
+    const fmt = (s) => {
+      const m = Math.floor(s / 60);
+      const r = Math.floor(s % 60);
+      return `${m}:${String(r).padStart(2, '0')}`;
+    };
+
+    const draw = (simSeconds) => {
+      const b = Math.min(simSeconds, BEFORE);
+      const a = Math.min(simSeconds, AFTER);
+      bars.before.style.transform = `scaleX(${b / BEFORE})`;
+      bars.after.style.transform = `scaleX(${a / BEFORE})`;
+      clocks.before.textContent = fmt(b);
+      clocks.after.textContent = fmt(a);
+      clocks.after.classList.toggle('clock-done', a >= AFTER);
+      clocks.before.classList.toggle('clock-done', b >= BEFORE);
+    };
+
+    const run = () => {
+      cancelAnimationFrame(frame);
+      if (reduceMotion) {
+        draw(BEFORE);
+        return;
+      }
+      if (live) live.textContent = '';
+      const start = performance.now();
+      const tick = (now) => {
+        const sim = ((now - start) / 1000) * SPEED;
+        draw(sim);
+        if (sim < BEFORE) frame = requestAnimationFrame(tick);
+        else if (live) live.textContent = 'Replay finished: the old job took 25 minutes, the rewrite took 20 seconds.';
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    draw(0);
+    btn.addEventListener('click', run);
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          run();
+        }
+      }, { threshold: 0.5 });
+      io.observe(race);
+    } else {
+      run();
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Footer year
+     ------------------------------------------------------------------ */
+  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
