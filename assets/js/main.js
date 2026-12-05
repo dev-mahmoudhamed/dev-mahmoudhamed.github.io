@@ -327,6 +327,53 @@
   }
 
   /* ------------------------------------------------------------------
+     Scroll: header edge, reading progress
+     ------------------------------------------------------------------ */
+  const header = document.querySelector('.site-header');
+  const progress = document.getElementById('progress');
+  const articleBody = document.getElementById('articleBody');
+  let ticking = false;
+
+  const onScroll = () => {
+    ticking = false;
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (progress && articleBody) {
+      const rect = articleBody.getBoundingClientRect();
+      const total = rect.height - window.innerHeight * 0.6;
+      const done = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      progress.style.transform = `scaleX(${done})`;
+    }
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  onScroll();
+
+  /* ------------------------------------------------------------------
+     Highlight the nav link for the section in view (home page)
+     ------------------------------------------------------------------ */
+  const spyLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  if (spyLinks.length && 'IntersectionObserver' in window) {
+    const byId = new Map(spyLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+    const sections = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+    const setActive = (id) => spyLinks.forEach((a) => {
+      if (a === byId.get(id)) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) setActive(e.target.id);
+        else if (e.target.id === [...byId.keys()].find((k) => byId.get(k).hasAttribute('aria-current'))) setActive(null);
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach((sec) => spy.observe(sec));
+  }
+
+  /* ------------------------------------------------------------------
      Footer year
      ------------------------------------------------------------------ */
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
