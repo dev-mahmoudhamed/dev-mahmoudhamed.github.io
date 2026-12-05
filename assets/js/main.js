@@ -1,11 +1,11 @@
 (() => {
   const root = document.documentElement;
 
-  // 1. Theme Management
+  // 1. Theme Toggle
   const savedTheme = localStorage.getItem('mh-theme') || 'dark';
   root.setAttribute('data-theme', savedTheme);
 
-  const updateThemeIcons = (theme) => {
+  const syncThemeIcons = (theme) => {
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       const sun = btn.querySelector('.icon-sun');
       const moon = btn.querySelector('.icon-moon');
@@ -13,260 +13,250 @@
         sun.style.display = theme === 'dark' ? 'block' : 'none';
         moon.style.display = theme === 'light' ? 'block' : 'none';
       }
-      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     });
   };
 
-  const toggleTheme = () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('mh-theme', next);
-    updateThemeIcons(next);
-  };
-
-  updateThemeIcons(savedTheme);
+  syncThemeIcons(savedTheme);
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-    btn.addEventListener('click', toggleTheme);
-  });
-
-  // 2. Mobile Menu
-  const menuBtn = document.getElementById('mobileMenuBtn');
-  const mobileNav = document.getElementById('mobileNav');
-  if (menuBtn && mobileNav) {
-    menuBtn.addEventListener('click', () => {
-      const isOpen = mobileNav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-    });
-    mobileNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileNav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  // 3. Hero Console Tabs
-  const consoleTabs = document.querySelectorAll('.console-tab');
-  const consolePanels = document.querySelectorAll('.console-panel');
-  consoleTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.tab;
-      consoleTabs.forEach((t) => t.classList.toggle('active', t === tab));
-      consolePanels.forEach((p) => p.classList.toggle('active', p.dataset.panel === target));
-    });
-  });
-
-  // 4. Live Cairo vs London Time Overlap
-  const updateClocks = () => {
-    const cairoEl = document.getElementById('cairoTime');
-    const londonEl = document.getElementById('londonTime');
-    const pillTimeEl = document.getElementById('pillCairoTime');
-    const overlapEl = document.getElementById('overlapStatus');
-    if (!cairoEl && !pillTimeEl) return;
-
-    const now = new Date();
-    const fmt = (tz) =>
-      new Intl.DateTimeFormat('en-GB', {
-        timeZone: tz,
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      }).format(now);
-
-    const cairoStr = fmt('Africa/Cairo');
-    const londonStr = fmt('Europe/London');
-
-    if (cairoEl) cairoEl.textContent = cairoStr;
-    if (londonEl) londonEl.textContent = londonStr;
-    if (pillTimeEl) pillTimeEl.textContent = `Cairo ${cairoStr}`;
-
-    if (overlapEl) {
-      const londonHour = Number(
-        new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Europe/London',
-          hour: 'numeric',
-          hour12: false,
-        }).format(now)
-      );
-      const isBusinessHours = londonHour >= 9 && londonHour < 18;
-      overlapEl.textContent = isBusinessHours
-        ? 'Active UK / EU working hours right now'
-        : 'Full UK & EU business-hour overlap (Mon–Fri)';
-    }
-  };
-  updateClocks();
-  setInterval(updateClocks, 30000);
-
-  // 5. Skills Filter
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const skillGroups = document.querySelectorAll('.skill-group');
-  filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const cat = btn.dataset.filter;
-      filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      skillGroups.forEach((group) => {
-        const match = cat === 'all' || group.dataset.category === cat;
-        group.classList.toggle('dimmed', !match);
-      });
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('mh-theme', next);
+      syncThemeIcons(next);
     });
   });
 
-  // 6. Toast + Copy to Clipboard
+  // 2. Toast + Copy
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
-  const showToast = (message) => {
+  const showToast = (msg) => {
     if (!toastEl) return;
-    toastEl.textContent = message;
+    toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
   };
 
-  document.querySelectorAll('[data-copy]').forEach((el) => {
-    el.addEventListener('click', async (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const val = el.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(val);
-        showToast(`Copied: ${val}`);
-      } catch {
-        showToast(val);
-      }
-    });
-  });
-
-  // 7. Command Palette (Ctrl+K / Cmd+K)
-  const cmdBackdrop = document.getElementById('cmdBackdrop');
-  const cmdInput = document.getElementById('cmdInput');
-  const cmdList = document.getElementById('cmdList');
-  const cmdTriggers = document.querySelectorAll('[data-cmd-open]');
-
-  const commands = [
-    { label: 'Home / Overview', meta: 'Section', action: () => (location.href = 'index.html#top') },
-    { label: 'What I Do', meta: 'Section', action: () => (location.href = 'index.html#what-i-do') },
-    { label: 'Work Experience (Baton, LIG, Ma3n)', meta: 'Section', action: () => (location.href = 'index.html#experience') },
-    { label: 'Featured Projects (UniBase, keepMeUpdated)', meta: 'Section', action: () => (location.href = 'index.html#projects') },
-    { label: 'Technical Stack & Skills', meta: 'Section', action: () => (location.href = 'index.html#skills') },
-    { label: 'Contact Mahmoud', meta: 'Section', action: () => (location.href = 'index.html#contact') },
-    { label: 'View / Print Full CV', meta: 'cv.html', action: () => (location.href = 'cv.html') },
-    { label: 'CS Reading Shelf (Books)', meta: 'books.html', action: () => (location.href = 'books.html') },
-    { label: 'Recommended CS Courses', meta: 'courses.html', action: () => (location.href = 'courses.html') },
-    { label: 'Open UniBase Live App', meta: 'unibase-web.pages.dev', action: () => window.open('https://unibase-web.pages.dev', '_blank', 'noopener') },
-    { label: 'Open keepMeUpdated Live App', meta: 'keepmeupdated.pages.dev', action: () => window.open('https://keepmeupdated.pages.dev', '_blank', 'noopener') },
-    { label: 'Open GitHub Profile', meta: 'github.com/dev-mahmoudhamed', action: () => window.open('https://github.com/dev-mahmoudhamed', '_blank', 'noopener') },
-    { label: 'Copy Email (dev.mahmoudhamed@gmail.com)', meta: 'Clipboard', action: async () => {
-      try { await navigator.clipboard.writeText('dev.mahmoudhamed@gmail.com'); } catch {}
-      showToast('Copied: dev.mahmoudhamed@gmail.com');
-    }},
-    { label: 'Toggle Dark / Light Theme', meta: 'Theme', action: toggleTheme },
-  ];
-
-  let filteredCmds = commands;
-  let selectedIndex = 0;
-
-  const renderCmds = () => {
-    if (!cmdList) return;
-    cmdList.innerHTML = '';
-    if (filteredCmds.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'cmd-item';
-      empty.textContent = 'No matching commands';
-      cmdList.appendChild(empty);
-      return;
-    }
-    filteredCmds.forEach((cmd, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `cmd-item${idx === selectedIndex ? ' selected' : ''}`;
-      btn.innerHTML = `<span>${cmd.label}</span><small>${cmd.meta}</small>`;
-      btn.addEventListener('click', () => {
-        closeCmd();
-        cmd.action();
-      });
-      cmdList.appendChild(btn);
-    });
-  };
-
-  const openCmd = () => {
-    if (!cmdBackdrop || !cmdInput) return;
-    cmdBackdrop.classList.add('open');
-    cmdInput.value = '';
-    filteredCmds = commands;
-    selectedIndex = 0;
-    renderCmds();
-    setTimeout(() => cmdInput.focus(), 20);
-  };
-
-  const closeCmd = () => {
-    if (!cmdBackdrop) return;
-    cmdBackdrop.classList.remove('open');
-  };
-
-  cmdTriggers.forEach((btn) => btn.addEventListener('click', openCmd));
-
-  if (cmdBackdrop) {
-    cmdBackdrop.addEventListener('click', (e) => {
-      if (e.target === cmdBackdrop) closeCmd();
-    });
-  }
-
-  if (cmdInput) {
-    cmdInput.addEventListener('input', () => {
-      const q = cmdInput.value.trim().toLowerCase();
-      filteredCmds = commands.filter(
-        (c) => c.label.toLowerCase().includes(q) || c.meta.toLowerCase().includes(q)
-      );
-      selectedIndex = 0;
-      renderCmds();
-    });
-
-    cmdInput.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        selectedIndex = (selectedIndex + 1) % Math.max(filteredCmds.length, 1);
-        renderCmds();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        selectedIndex = (selectedIndex - 1 + Math.max(filteredCmds.length, 1)) % Math.max(filteredCmds.length, 1);
-        renderCmds();
-      } else if (e.key === 'Enter' && filteredCmds[selectedIndex]) {
-        e.preventDefault();
-        const target = filteredCmds[selectedIndex];
-        closeCmd();
-        target.action();
-      } else if (e.key === 'Escape') {
-        closeCmd();
-      }
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (cmdBackdrop?.classList.contains('open')) closeCmd();
-      else openCmd();
-    } else if (e.key === 'Escape' && cmdBackdrop?.classList.contains('open')) {
-      closeCmd();
+  document.addEventListener('click', async (e) => {
+    const copyBtn = e.target.closest('[data-copy]');
+    if (!copyBtn) return;
+    e.preventDefault();
+    const val = copyBtn.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(val);
+      showToast(`Copied: ${val}`);
+    } catch {
+      showToast(val);
     }
   });
 
-  // 8. Scroll Reveal
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            obs.unobserve(entry.target);
-          }
+  // 3. Markdown Helpers
+  const escapeHtml = (str) =>
+    str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const formatDate = (iso) => {
+    const d = new Date(`${iso}T00:00:00`);
+    if (Number.isNaN(d.getTime())) return iso;
+    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  };
+
+  const readingTime = (md) => {
+    const words = (md || '').trim().split(/\s+/).filter(Boolean).length;
+    return `${Math.max(1, Math.round(words / 200))} min read`;
+  };
+
+  const inlineMd = (text) => {
+    let s = escapeHtml(text);
+    // Inline code first
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    // Links [label](url)
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|[^\s)]+)\)/g, (_, label, url) => {
+      const ext = url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+      return `<a href="${url}"${ext}>${label}</a>`;
+    });
+    // Bold & Italic
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    return s;
+  };
+
+  const renderMarkdown = (md) => {
+    const lines = (md || '').replace(/\r\n/g, '\n').trim().split('\n');
+    const html = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const line = lines[i];
+
+      // Fenced code block
+      if (line.trim().startsWith('```')) {
+        const lang = line.trim().slice(3).trim() || 'code';
+        const codeLines = [];
+        i++;
+        while (i < lines.length && !lines[i].trim().startsWith('```')) {
+          codeLines.push(lines[i]);
+          i++;
+        }
+        i++; // skip closing ```
+        const rawCode = codeLines.join('\n');
+        html.push(
+          `<div class="code-wrap"><div class="code-bar"><span>${escapeHtml(lang)}</span><button class="copy-btn" type="button" data-copy="${escapeHtml(rawCode)}">Copy</button></div><pre><code>${escapeHtml(rawCode)}</code></pre></div>`
+        );
+        continue;
+      }
+
+      if (!line.trim()) {
+        i++;
+        continue;
+      }
+
+      // Headings
+      const hMatch = line.match(/^(#{2,3})\s+(.*)$/);
+      if (hMatch) {
+        const level = hMatch[1].length;
+        html.push(`<h${level}>${inlineMd(hMatch[2])}</h${level}>`);
+        i++;
+        continue;
+      }
+
+      // Blockquote
+      if (line.trim().startsWith('> ')) {
+        const quoteLines = [];
+        while (i < lines.length && lines[i].trim().startsWith('> ')) {
+          quoteLines.push(lines[i].trim().slice(2));
+          i++;
+        }
+        html.push(`<blockquote><p>${inlineMd(quoteLines.join(' '))}</p></blockquote>`);
+        continue;
+      }
+
+      // Unordered list
+      if (/^[-*]\s+/.test(line.trim())) {
+        const items = [];
+        while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+          items.push(`<li>${inlineMd(lines[i].trim().replace(/^[-*]\s+/, ''))}</li>`);
+          i++;
+        }
+        html.push(`<ul>${items.join('')}</ul>`);
+        continue;
+      }
+
+      // Paragraph
+      const para = [];
+      while (
+        i < lines.length &&
+        lines[i].trim() &&
+        !lines[i].trim().startsWith('```') &&
+        !/^#{2,3}\s+/.test(lines[i]) &&
+        !lines[i].trim().startsWith('> ') &&
+        !/^[-*]\s+/.test(lines[i].trim())
+      ) {
+        para.push(lines[i].trim());
+        i++;
+      }
+      html.push(`<p>${inlineMd(para.join(' '))}</p>`);
+    }
+
+    return html.join('\n');
+  };
+
+  // 4. Render Blog Lists (Home & Blog Page)
+  const posts = Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [];
+
+  const createPostRow = (post) => {
+    const a = document.createElement('a');
+    a.className = 'list-row';
+    a.href = `post.html?slug=${encodeURIComponent(post.slug)}`;
+    const tags = (post.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+    a.innerHTML = `
+      <div class="row-top">
+        <span class="row-title">${escapeHtml(post.title)}</span>
+        <span class="row-date">${formatDate(post.date)} &middot; ${readingTime(post.content)}</span>
+      </div>
+      <p class="row-desc">${escapeHtml(post.summary)}</p>
+      ${tags ? `<div class="row-tags">${tags}</div>` : ''}
+    `;
+    return a;
+  };
+
+  const recentEl = document.getElementById('recentPosts');
+  if (recentEl) {
+    posts.slice(0, 3).forEach((p) => recentEl.appendChild(createPostRow(p)));
+  }
+
+  const blogListEl = document.getElementById('blogList');
+  const tagFiltersEl = document.getElementById('tagFilters');
+  if (blogListEl) {
+    let activeTag = 'All';
+    const allTags = ['All', ...new Set(posts.flatMap((p) => p.tags || []))];
+
+    const renderBlogList = () => {
+      blogListEl.innerHTML = '';
+      const filtered = activeTag === 'All' ? posts : posts.filter((p) => (p.tags || []).includes(activeTag));
+      filtered.forEach((p) => blogListEl.appendChild(createPostRow(p)));
+    };
+
+    if (tagFiltersEl) {
+      allTags.forEach((tag) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `filter-pill${tag === 'All' ? ' active' : ''}`;
+        btn.textContent = tag;
+        btn.addEventListener('click', () => {
+          activeTag = tag;
+          tagFiltersEl.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+          renderBlogList();
         });
-      },
-      { threshold: 0.08 }
-    );
-    reveals.forEach((el) => obs.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('visible'));
+        tagFiltersEl.appendChild(btn);
+      });
+    }
+
+    renderBlogList();
+  }
+
+  // 5. Single Post Reader
+  const articleEl = document.getElementById('articleContainer');
+  if (articleEl) {
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('slug');
+    const idx = posts.findIndex((p) => p.slug === slug);
+    const post = idx >= 0 ? posts[idx] : posts[0];
+
+    if (post) {
+      document.title = `${post.title} — Mahmoud Hamed`;
+      document.getElementById('articleTitle').textContent = post.title;
+      document.getElementById('articleDate').textContent = formatDate(post.date);
+      document.getElementById('articleReadTime').textContent = readingTime(post.content);
+
+      const tagsWrap = document.getElementById('articleTags');
+      if (tagsWrap) {
+        tagsWrap.innerHTML = (post.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+      }
+
+      document.getElementById('articleBody').innerHTML = renderMarkdown(post.content);
+
+      const navWrap = document.getElementById('postNav');
+      if (navWrap) {
+        const currentIdx = posts.indexOf(post);
+        const prev = posts[currentIdx + 1];
+        const next = posts[currentIdx - 1];
+        navWrap.innerHTML = '';
+
+        if (next) {
+          navWrap.innerHTML += `<a class="post-nav-card" href="post.html?slug=${encodeURIComponent(next.slug)}"><span class="post-nav-label">&larr; Newer</span><span class="post-nav-title">${escapeHtml(next.title)}</span></a>`;
+        } else {
+          navWrap.innerHTML += '<div></div>';
+        }
+
+        if (prev) {
+          navWrap.innerHTML += `<a class="post-nav-card" style="text-align:right" href="post.html?slug=${encodeURIComponent(prev.slug)}"><span class="post-nav-label">Older &rarr;</span><span class="post-nav-title">${escapeHtml(prev.title)}</span></a>`;
+        }
+      }
+    }
   }
 })();

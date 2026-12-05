@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing — Mahmoud Hamed</title>
+  <meta name="description" content="Notes and articles by Mahmoud Hamed on .NET, backend performance, databases, Go, and Angular.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = localStorage.getItem('mh-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Mahmoud Hamed</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a class="active" href="blog.html">Writing</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="books.html">Books</a>
+          <a href="cv.html">CV</a>
+        </nav>
+
+        <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" style="padding-bottom:24px;">
+      <h1>Writing</h1>
+      <p class="intro-bio" style="margin-bottom:0;">
+        Notes on backend architecture, database internals, query optimization, Go, and lessons from production.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="filter-bar" id="tagFilters" aria-label="Filter posts by topic"></div>
+      <div class="clean-list" id="blogList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Mahmoud Hamed</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="cv.html">CV</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="posts/posts.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
