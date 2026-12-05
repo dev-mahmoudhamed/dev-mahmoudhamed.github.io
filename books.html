@@ -1,49 +1,212 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <title>Books</title>
-        <link rel="stylesheet" href="Files/books.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS Reading Shelf — Mahmoud Hamed</title>
+  <meta name="description" content="Books Mahmoud Hamed read while learning Computer Science, operating systems, databases, .NET, and API design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = localStorage.getItem('mh-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-
 <body>
-        <h2 class="pb1 bb">List of Books I read while learing Computer Science.</h2>
-        <div class="container">
-                <ul class="image-gallery">
-                        <li>
-                                <img src="Books/Head First Java- A Brain-Friendly Guide.jpg" alt="Head First Java" />
-                        </li>
-                        <li>
-                                <img src="Books/CSharp_9.0 in a Nutshell.jpg" alt="C# 9.0 in a Nutshell" />
-                        </li>
-                        <li>
-                                <img src="Books/Grokking Algorithms.jpg" alt="Grokking Algorithms" />
-                        </li>
-                        <li>
-                                <img src="Books/Database System Concepts.jpg" alt="Database System Concepts" />
-                        </li>
-                        <li>
-                                <img src="Books/T-SQL Fundamentals.jpg" alt="T-SQL Fundamentals" />
-                        </li>
-                        <li>
-                                <img src="Books/Operating Systems- Three Easy Pieces.jpg"
-                                        alt="Operating Systems- Three Easy Pieces" />
-                        </li>
-                        <li>
-                                <img src="Books/ASP.NET Core in Action, Second Edition.png"
-                                        alt="ASP.NET Core in Action, Second Edition" />
-                        </li>
-                        <li>
-                                <img src="Books/Designing Web APIs.jpg" alt="Designing Web APIs" />
-                        </li>
-                        <li>
-                                <img src="Books/Eloquent_JavaScript.jpg" alt="Eloquent JavaScript" />
-                        </li>
-                </ul>
-        </div>
-</body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb" aria-hidden="true"></div>
 
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">MH</span>
+        <span>Mahmoud Hamed</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#what-i-do">What I Do</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#skills">Stack</a>
+        <a class="active" href="books.html">Books</a>
+        <a href="courses.html">Courses</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-cmd-open title="Open command palette (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="cmd-trigger-label">Search</span>
+          <span class="kbd cmd-trigger-label">Ctrl K</span>
+        </button>
+
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <a class="nav-cta" href="cv.html">Resume / CV</a>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#projects">Projects</a>
+      <a class="active" href="books.html">Books</a>
+      <a href="courses.html">Courses</a>
+      <a href="cv.html">Resume / CV</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">Foundations // Reading Shelf</span>
+        <h1 class="hero-title" style="font-size:clamp(2rem, 4vw, 2.9rem);">Books That Shaped My Engineering</h1>
+        <p class="section-subtitle">
+          Technical books I read while studying Computer Science and building my backend, database, and web engineering foundation. Also on <a href="https://www.goodreads.com/dev_mahmoudhamed" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:underline;">Goodreads</a>.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="books-grid">
+          <article class="book-card reveal">
+            <div class="book-cover-wrap">
+              <img src="Books/Operating Systems- Three Easy Pieces.jpg" alt="Operating Systems: Three Easy Pieces" loading="lazy">
+            </div>
+            <div class="book-info">
+              <span class="book-cat">Systems &amp; OS</span>
+              <h2 class="book-title">Operating Systems: Three Easy Pieces</h2>
+              <p class="book-note">Virtualization, concurrency, locks, and persistence from the ground up.</p>
+            </div>
+          </article>
+
+          <article class="book-card reveal">
+            <div class="book-cover-wrap">
+              <img src="Books/Database System Concepts.jpg" alt="Database System Concepts" loading="lazy">
+            </div>
+            <div class="book-info">
+              <span class="book-cat">Databases</span>
+              <h2 class="book-title">Database System Concepts</h2>
+              <p class="book-note">Relational algebra, query optimization, indexing, and transactions.</p>
+            </div>
+          </article>
+
+          <article class="book-card reveal">
+            <div class="book-cover-wrap">
+              <img src="Books/T-SQL Fundamentals.jpg" alt="T-SQL Fundamentals" loading="lazy">
+            </div>
+            <div class="book-info">
+              <span class="book-cat">SQL Server</span>
+              <h2 class="book-title">T-SQL Fundamentals</h2>
+              <p class="book-note">Set-based thinking, window functions, joins, and SQL Server querying.</p>
+            </div>
+          </article>
+
+          <article class="book-card reveal">
+            <div class="book-cover-wrap">
+              <img src="Books/ASP.NET Core in Action, Second Edition.png" alt="ASP.NET Core in Action, Second Edition" loading="lazy">
+            </div>
+            <div class="book-info">
+              <span class="book-cat">.NET Backend</span>
+              <h2 class="book-title">ASP.NET Core in Action (2nd Ed.)</h2>
+              <p class="book-note">Middleware pipelines, DI, EF Core, security, and production APIs.</p>
+            </div>
+          </article>
+
+          <article class="book-card reveal">
+            <div class="book-cover-wrap">
+              <img src="Books/CSharp_9.0 in a Nutshell.jpg" alt="C# 9.0 in a Nutshell" loading="lazy">
+            </div>
+            <div class="book-info">
+              <span class="book-cat">Language Reference</span>
+              <h2 class="book-title">C# 9.0 in a Nutshell</h2>
+              <p class="book-note">Deep dive into C# type system, LINQ, async/await, and CLR internals.</p>
+            </div>
+          </article>
+
+          <article class="book-card reveal">
+            <div class="book-cover-wrap">
+              <img src="Books/Designing Web APIs.jpg" alt="Designing Web APIs" loading="lazy">
+            </div>
+            <div class="book-info">
+              <span class="book-cat">Architecture</span>
+              <h2 class="book-title">Designing Web APIs</h2>
+              <p class="book-note">Practical patterns for building developer-friendly, resilient APIs.</p>
+            </div>
+          </article>
+
+          <article class="book-card reveal">
+            <div class="book-cover-wrap">
+              <img src="Books/Grokking Algorithms.jpg" alt="Grokking Algorithms" loading="lazy">
+            </div>
+            <div class="book-info">
+              <span class="book-cat">Algorithms</span>
+              <h2 class="book-title">Grokking Algorithms</h2>
+              <p class="book-note">Illustrated introduction to data structures, graphs, and complexity.</p>
+            </div>
+          </article>
+
+          <article class="book-card reveal">
+            <div class="book-cover-wrap">
+              <img src="Books/Eloquent_JavaScript.jpg" alt="Eloquent JavaScript" loading="lazy">
+            </div>
+            <div class="book-info">
+              <span class="book-cat">Frontend &amp; JS</span>
+              <h2 class="book-title">Eloquent JavaScript</h2>
+              <p class="book-note">Functional patterns, async programming, and browser internals.</p>
+            </div>
+          </article>
+
+          <article class="book-card reveal">
+            <div class="book-cover-wrap">
+              <img src="Books/Head First Java- A Brain-Friendly Guide.jpg" alt="Head First Java" loading="lazy">
+            </div>
+            <div class="book-info">
+              <span class="book-cat">OOP Foundations</span>
+              <h2 class="book-title">Head First Java</h2>
+              <p class="book-note">Where object-oriented design and core programming intuition started.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Mahmoud Hamed &middot; Full-Stack Developer</span>
+      <div class="footer-links">
+        <a href="index.html">Portfolio</a>
+        <a href="cv.html">CV</a>
+        <a href="courses.html">Courses</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Quick navigation">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="cmd-input" id="cmdInput" type="text" placeholder="Jump to section, project, CV, or action..." autocomplete="off">
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
 </html>

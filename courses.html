@@ -1,48 +1,203 @@
-<html lang="en">
-
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Courses</title>
-    <link rel="stylesheet" href="Files/courses.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommended CS Courses — Mahmoud Hamed</title>
+  <meta name="description" content="Curated list of the best computer science courses recommended by Mahmoud Hamed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = localStorage.getItem('mh-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-
 <body>
-    <h1 class="h1 pb1 bb">List of best computer science courses I recommend to any CS student.</h1>
-    <ul>
-        <li><a href="https://java-programming.mooc.fi/">
-                <h2>Java Programming</h2>
-            </a></li>
-        <li><a href="https://www.edx.org/course/introduction-computer-science-harvardx-cs50x">
-                <h2>CS50's Introduction to Computer Science</h2>
-            </a></li>
-        <li><a href="https://cs61a.org/">
-                <h2>CS 61A: Structure and Interpretation of Computer Programs</h2>
-            </a></li>
-        <li><a href="https://sp21.datastructur.es/">
-                <h2>CS 61B: Data Structures</h2>
-            </a></li>
-        <li><a href="https://inst.eecs.berkeley.edu/~cs61c/fa20/">
-                <h2>CS 61C: Great Ideas in Computer Architecture (Machine Structures)</h2>
-            </a></li>
-        <li><a href="https://pages.cs.wisc.edu/~remzi/Classes/537/Spring2018/">
-                <h2>CS-537: Introduction to Operating Systems</h2>
-            </a></li>
-        <li><a href="https://www.youtube.com/user/CS186Berkeley/videos">
-                <h2>CS 186: Introduction to Database Systems </h2>
-            </a>
-        </li>
-        <li><a href="https://youtube.com/playlist?list=PLoCMsyE1cvdWKsLVyf6cPwCLDIZnOj0NS">
-                <h2>CS144: Introduction to Computer Networking</h2>
-            </a>
-        </li>
-        <li><a href="https://missing.csail.mit.edu/">
-                <h2>The Missing Semester of Your CS Education</h2>
-            </a>
-        </li>
-    </ul>
-</body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb" aria-hidden="true"></div>
 
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">MH</span>
+        <span>Mahmoud Hamed</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#what-i-do">What I Do</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#skills">Stack</a>
+        <a href="books.html">Books</a>
+        <a class="active" href="courses.html">Courses</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-cmd-open title="Open command palette (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="cmd-trigger-label">Search</span>
+          <span class="kbd cmd-trigger-label">Ctrl K</span>
+        </button>
+
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <a class="nav-cta" href="cv.html">Resume / CV</a>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="books.html">Books</a>
+      <a class="active" href="courses.html">Courses</a>
+      <a href="cv.html">Resume / CV</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">Foundations // CS Curriculum</span>
+        <h1 class="hero-title" style="font-size:clamp(2rem, 4vw, 2.9rem);">Best Computer Science Courses</h1>
+        <p class="section-subtitle">
+          A curated sequence of university-grade courses I recommend to any CS student wanting rock-solid fundamentals in programming, systems, databases, and networking.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="courses-grid">
+          <a class="course-card reveal" href="https://java-programming.mooc.fi/" target="_blank" rel="noopener">
+            <div class="course-meta">
+              <span class="tag">University of Helsinki</span>
+              <span class="course-num">01</span>
+            </div>
+            <h2>Java Programming (MOOC.fi)</h2>
+            <p>Hands-on, test-driven exercises covering fundamentals and object-oriented programming.</p>
+            <span class="course-link">Open Course &nearr;</span>
+          </a>
+
+          <a class="course-card reveal" href="https://www.edx.org/course/introduction-computer-science-harvardx-cs50x" target="_blank" rel="noopener">
+            <div class="course-meta">
+              <span class="tag">HarvardX</span>
+              <span class="course-num">02</span>
+            </div>
+            <h2>CS50's Introduction to Computer Science</h2>
+            <p>From C and memory to algorithms, Python, SQL, and web engineering.</p>
+            <span class="course-link">Open Course &nearr;</span>
+          </a>
+
+          <a class="course-card reveal" href="https://cs61a.org/" target="_blank" rel="noopener">
+            <div class="course-meta">
+              <span class="tag">UC Berkeley</span>
+              <span class="course-num">03</span>
+            </div>
+            <h2>CS 61A: Structure &amp; Interpretation of Computer Programs</h2>
+            <p>Abstraction, recursion, higher-order functions, and interpreters.</p>
+            <span class="course-link">Open Course &nearr;</span>
+          </a>
+
+          <a class="course-card reveal" href="https://sp21.datastructur.es/" target="_blank" rel="noopener">
+            <div class="course-meta">
+              <span class="tag">UC Berkeley</span>
+              <span class="course-num">04</span>
+            </div>
+            <h2>CS 61B: Data Structures</h2>
+            <p>Trees, hashing, graphs, asymptotic analysis, and building real software projects.</p>
+            <span class="course-link">Open Course &nearr;</span>
+          </a>
+
+          <a class="course-card reveal" href="https://inst.eecs.berkeley.edu/~cs61c/fa20/" target="_blank" rel="noopener">
+            <div class="course-meta">
+              <span class="tag">UC Berkeley</span>
+              <span class="course-num">05</span>
+            </div>
+            <h2>CS 61C: Great Ideas in Computer Architecture</h2>
+            <p>Machine structures, C, RISC-V, caching, pipelining, and parallelism.</p>
+            <span class="course-link">Open Course &nearr;</span>
+          </a>
+
+          <a class="course-card reveal" href="https://pages.cs.wisc.edu/~remzi/Classes/537/Spring2018/" target="_blank" rel="noopener">
+            <div class="course-meta">
+              <span class="tag">UW–Madison</span>
+              <span class="course-num">06</span>
+            </div>
+            <h2>CS-537: Introduction to Operating Systems</h2>
+            <p>Processes, scheduling, virtual memory, concurrency, and file systems.</p>
+            <span class="course-link">Open Course &nearr;</span>
+          </a>
+
+          <a class="course-card reveal" href="https://www.youtube.com/user/CS186Berkeley/videos" target="_blank" rel="noopener">
+            <div class="course-meta">
+              <span class="tag">UC Berkeley</span>
+              <span class="course-num">07</span>
+            </div>
+            <h2>CS 186: Introduction to Database Systems</h2>
+            <p>B+ trees, buffer management, query execution, locking, and recovery.</p>
+            <span class="course-link">Open Course &nearr;</span>
+          </a>
+
+          <a class="course-card reveal" href="https://youtube.com/playlist?list=PLoCMsyE1cvdWKsLVyf6cPwCLDIZnOj0NS" target="_blank" rel="noopener">
+            <div class="course-meta">
+              <span class="tag">Stanford</span>
+              <span class="course-num">08</span>
+            </div>
+            <h2>CS144: Introduction to Computer Networking</h2>
+            <p>Packet switching, TCP/IP internals, routing, and congestion control.</p>
+            <span class="course-link">Open Course &nearr;</span>
+          </a>
+
+          <a class="course-card reveal" href="https://missing.csail.mit.edu/" target="_blank" rel="noopener">
+            <div class="course-meta">
+              <span class="tag">MIT CSAIL</span>
+              <span class="course-num">09</span>
+            </div>
+            <h2>The Missing Semester of Your CS Education</h2>
+            <p>Shell scripting, Vim, Git internals, debugging, and developer tooling mastery.</p>
+            <span class="course-link">Open Course &nearr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Mahmoud Hamed &middot; Full-Stack Developer</span>
+      <div class="footer-links">
+        <a href="index.html">Portfolio</a>
+        <a href="cv.html">CV</a>
+        <a href="books.html">Books</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Quick navigation">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="cmd-input" id="cmdInput" type="text" placeholder="Jump to section, project, CV, or action..." autocomplete="off">
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
 </html>

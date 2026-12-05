@@ -1,45 +1,761 @@
-<html lang="en">
-
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-        <meta charset="UTF-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Mahmoud Hamed</title>
-        <link rel="stylesheet" href="Files/index.css">
-        <script src="https://kit.fontawesome.com/d8226bee8c.js" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahmoud Hamed — Full-Stack Developer (.NET, Angular, Go)</title>
+  <meta name="description" content="Full-Stack Developer with 3 years of experience building production SaaS platforms across 12 .NET microservices, Angular, TypeScript, Go, SQL Server, and MongoDB.">
+  <meta property="og:title" content="Mahmoud Hamed — Full-Stack Developer">
+  <meta property="og:description" content="Building end-to-end production systems with .NET 10, ASP.NET Core, Angular 19, Go, SQL Server, and MongoDB.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = localStorage.getItem('mh-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
+<body id="top">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb" aria-hidden="true"></div>
 
-<body>
-        <div class="container">
-                <div class="nav-bar">
-                        <a href="/">Home</a>
-                        <a href="https://drive.google.com/file/d/1klrZQy0olKmDEXPDKMS-WpJvApnEqLv-/view"
-                                target="_blank">Resume</a>
-                        <a href="/books.html">Books</a>
-                        <a href="/courses.html">Courses</a>
-                </div>
-                <div class="container">
-                        <h1>Mahmoud Hamed</h1>
-                        <div class="paragraph">
-                                <p>
-                                        I am a computer science student who is interested in Software Engineering and
-                                        building a
-                                        complex back-end infrastructure of web applications including APIs, database
-                                        design, and internal logic design.
-                                <p>
-                        </div>
-                </div>
-                <div class="social-icons container">
-                        <a href="https://www.linkedin.com/in/dev-mahmoudhamed/" target="_blank"><i
-                                        class="fa-brands fa-linkedin"></i></a>
-                        <a href="https://www.github.com/dev-mahmoudhamed/" target="_blank"><i
-                                        class="fa-brands fa-github"></i></a>
-                        <a href="https://www.facebook.com/dev.mahmoudhamed" target="_blank"><i
-                                        class="fa-brands fa-facebook"></i></a>
-                        <a href="https://www.goodreads.com/dev_mahmoudhamed" target="_blank"><i
-                                        class="fa-brands fa-goodreads"></i></a>
-                </div>
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">MH</span>
+        <span>Mahmoud Hamed</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#what-i-do">What I Do</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Stack</a>
+        <a href="books.html">Books</a>
+        <a href="courses.html">Courses</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-cmd-open title="Open command palette (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="cmd-trigger-label">Search</span>
+          <span class="kbd cmd-trigger-label">Ctrl K</span>
+        </button>
+
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <a class="nav-cta" href="cv.html">Resume / CV</a>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#what-i-do">What I Do</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Stack</a>
+      <a href="books.html">Books</a>
+      <a href="courses.html">Courses</a>
+      <a href="cv.html">Resume / CV</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Remote with UK Product Team</span>
+            <span class="status-sep">&middot;</span>
+            <span class="mono" id="pillCairoTime">Egypt (UK/EU Overlap)</span>
+          </div>
+
+          <h1 class="hero-title">
+            I engineer <span class="gradient-text">end-to-end systems</span> that hold up in production.
+          </h1>
+
+          <p class="hero-lead">
+            I'm <strong>Mahmoud Hamed</strong>, a Full-Stack Developer with <strong>3 years of experience</strong> shipping production web platforms in <strong>C#, ASP.NET Core, Angular, and TypeScript</strong>. Currently building across <strong>12 .NET microservices</strong> at Oskfel Software — from MongoDB and SQL Server data models to Angular UIs, xUnit suites, and CI pipelines.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              Explore My Work
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="cv.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+              View / Print CV
+            </a>
+            <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+          </div>
+
+          <div class="hero-social">
+            <a class="social-link" href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+              GitHub
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/dev-mahmoudhamed" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.3 18.3V10H5.7v8.3h2.6zM7 8.9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm11.3 9.4v-4.6c0-2.4-.5-4.2-3.3-4.2-1.3 0-2.2.7-2.6 1.4V10h-2.5v8.3h2.6v-4.1c0-1.1.2-2.1 1.5-2.1s1.3 1.2 1.3 2.2v4h3z"/></svg>
+              LinkedIn
+            </a>
+            <a class="social-link" href="https://www.goodreads.com/dev_mahmoudhamed" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              Goodreads
+            </a>
+            <button class="copy-mini" type="button" data-copy="dev.mahmoudhamed@gmail.com">Copy Email</button>
+          </div>
         </div>
-</body>
 
+        <!-- Interactive Engineering Console -->
+        <aside class="console-card" aria-label="Engineering system snapshot">
+          <div class="console-header">
+            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="console-tabs" role="tablist">
+              <button class="console-tab active" type="button" data-tab="profile">engineer.ts</button>
+              <button class="console-tab" type="button" data-tab="impact">impact</button>
+              <button class="console-tab" type="button" data-tab="overlap">timezone</button>
+            </div>
+          </div>
+
+          <div class="console-body">
+            <div class="console-panel active" data-panel="profile">
+              <pre class="code-block"><span class="tok-k">export const</span> <span class="tok-p">mahmoud</span> = {
+  <span class="tok-p">role</span>: <span class="tok-s">'Full-Stack Developer'</span>,
+  <span class="tok-p">experience</span>: <span class="tok-s">'3 years in production'</span>,
+  <span class="tok-p">current</span>: <span class="tok-s">'Oskfel Software (Remote · UK)'</span>,
+  <span class="tok-p">backend</span>: [<span class="tok-s">'.NET 10'</span>, <span class="tok-s">'ASP.NET Core'</span>, <span class="tok-s">'MediatR'</span>, <span class="tok-s">'Go'</span>],
+  <span class="tok-p">frontend</span>: [<span class="tok-s">'Angular 19'</span>, <span class="tok-s">'TypeScript'</span>, <span class="tok-s">'RxJS'</span>],
+  <span class="tok-p">data</span>: [<span class="tok-s">'SQL Server'</span>, <span class="tok-s">'MongoDB'</span>, <span class="tok-s">'Oracle'</span>, <span class="tok-s">'Redis'</span>],
+  <span class="tok-p">focus</span>: [
+    <span class="tok-s">'Clean architecture &amp; CQRS'</span>,
+    <span class="tok-s">'Query &amp; memory performance'</span>,
+    <span class="tok-s">'Automated testing &amp; CI/CD'</span>
+  ]
+};</pre>
+            </div>
+
+            <div class="console-panel" data-panel="impact">
+              <div class="telemetry-list">
+                <div class="telemetry-item">
+                  <div class="telemetry-top">
+                    <span>Legacy Data Pipeline Latency</span>
+                    <span class="telemetry-badge">25m &rarr; 20s (-99%)</span>
+                  </div>
+                  <div class="telemetry-desc">HashSet O(1) lookups, single JOIN &amp; BulkExtensions batching.</div>
+                  <div class="progress-track"><div class="progress-fill" style="width:99%"></div></div>
+                </div>
+                <div class="telemetry-item">
+                  <div class="telemetry-top">
+                    <span>Baton SaaS CI Automation</span>
+                    <span class="telemetry-badge">12 / 12 Services</span>
+                  </div>
+                  <div class="telemetry-desc">Unified xUnit + Moq automated test stage via shared YAML template.</div>
+                  <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+                </div>
+                <div class="telemetry-item">
+                  <div class="telemetry-top">
+                    <span>UniBase Multi-Engine Support</span>
+                    <span class="telemetry-badge">5 DB Engines</span>
+                  </div>
+                  <div class="telemetry-desc">PostgreSQL, SQL Server, MySQL, MongoDB &amp; Redis in one Go + Angular tab.</div>
+                  <div class="progress-track"><div class="progress-fill" style="width:92%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="console-panel" data-panel="overlap">
+              <div class="timezone-box">
+                <div class="tz-card">
+                  <div class="tz-label">Mahmoud · Cairo</div>
+                  <div class="tz-time" id="cairoTime">--:--</div>
+                  <div class="tz-sub">Egypt (EET / UTC+2)</div>
+                </div>
+                <div class="tz-card">
+                  <div class="tz-label">Team · London</div>
+                  <div class="tz-time" id="londonTime">--:--</div>
+                  <div class="tz-sub">UK / Europe Hours</div>
+                </div>
+              </div>
+              <div class="telemetry-item">
+                <div class="telemetry-top">
+                  <span>Remote Collaboration</span>
+                  <span class="telemetry-badge">UK &amp; EU Overlap</span>
+                </div>
+                <div class="telemetry-desc" id="overlapStatus">Full UK &amp; EU business-hour overlap (Mon–Fri)</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Impact Numbers -->
+    <section class="metrics-strip">
+      <div class="container metrics-grid reveal">
+        <div class="metric-card">
+          <div class="metric-value gradient-text">12</div>
+          <div class="metric-label">.NET microservices shipped &amp; tested on Baton SaaS</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value gradient-text">25m &rarr; 20s</div>
+          <div class="metric-label">Legacy batch execution cut by ~99% via query &amp; bulk tuning</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value gradient-text">5 Engines</div>
+          <div class="metric-label">Postgres, SQL Server, MySQL, MongoDB &amp; Redis in UniBase</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value gradient-text">345+ Posts</div>
+          <div class="metric-label">AI-merged daily dev news from 26 sources on keepMeUpdated</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What I Do -->
+    <section class="section" id="what-i-do">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">01 // Craft &amp; Ownership</span>
+            <h2 class="section-title">What I Do</h2>
+            <p class="section-subtitle">I own features vertically — from schema design and service boundaries down to reactive Angular interfaces and CI quality gates.</p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01M12 9v6"/></svg>
+            </div>
+            <h3>Distributed .NET &amp; SaaS Backends</h3>
+            <p>Architecting REST APIs, CQRS handlers with MediatR, shared platform packages, and OAuth2 / webhook integrations across multi-tenant microservices.</p>
+            <div class="pillar-tags">
+              <span class="tag">.NET 10</span>
+              <span class="tag">ASP.NET Core</span>
+              <span class="tag">MediatR</span>
+              <span class="tag">abp.io</span>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>Performance &amp; Data Internals</h3>
+            <p>Hunting down N+1 queries, trimming bloated DTO payloads, designing SQL/NoSQL schemas, and tuning batch pipelines across SQL Server, MongoDB, and Oracle.</p>
+            <div class="pillar-tags">
+              <span class="tag">SQL Server</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Dapper</span>
+              <span class="tag">EF Core</span>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <h3>Modern Angular &amp; Developer Tooling</h3>
+            <p>Building responsive, localized Angular 19 + RxJS workspaces, CI YAML templates, and self-hosted tools in Go that solve real engineering headaches.</p>
+            <div class="pillar-tags">
+              <span class="tag">Angular 19</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Go</span>
+              <span class="tag">xUnit / CI</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">02 // Experience</span>
+            <h2 class="section-title">Where I've Built Production Software</h2>
+            <p class="section-subtitle">3 years delivering SaaS platforms, enterprise backends, and high-impact refactors.</p>
+          </div>
+          <a class="btn btn-secondary" href="cv.html">Full Printable CV &rarr;</a>
+        </div>
+
+        <div class="timeline">
+          <!-- Oskfel Software -->
+          <article class="exp-card reveal">
+            <div class="exp-top">
+              <div>
+                <div class="exp-company">
+                  <h3>Oskfel Software</h3>
+                  <span class="badge badge-live">Current · Remote (UK)</span>
+                </div>
+                <div class="exp-role">Full-Stack Developer (Software Engineer) — Baton Construction Operations SaaS</div>
+              </div>
+              <span class="exp-date">Feb 2026 &ndash; Present</span>
+            </div>
+
+            <p class="exp-summary">
+              Full-stack engineer on a multi-tenant SaaS platform managing staff, projects, materials, attendance, and safety across <strong>12 .NET microservices</strong> and the Angular front end, working remotely with a UK-based product team.
+            </p>
+
+            <div class="exp-projects">
+              <div class="exp-subcard">
+                <h4>End-to-End Product Modules</h4>
+                <ul>
+                  <li><strong>Fleet &amp; Staff redesign:</strong> vehicles overview API, availability tracking, vehicle copy; staff profile, overview dashboard, wallchart &amp; planner alerts with unit tests and Angular UIs.</li>
+                  <li><strong>Active Work:</strong> paginated, filterable search endpoints, downloadable readiness reports, and lightweight response models reducing memory &amp; payload size.</li>
+                  <li><strong>Core Workflows:</strong> near-miss safety reporting with attachments, material order/collection search &amp; reports, priced-item archive/restore, project file versioning, permission groups, clock-in rules &amp; full localisation.</li>
+                </ul>
+              </div>
+
+              <div class="exp-subcard">
+                <h4>Platform Engineering &amp; Integrations</h4>
+                <ul>
+                  <li><strong>CI Quality Gate:</strong> added an automated <strong>unit-test stage to all 12 service pipelines</strong> using one shared YAML template.</li>
+                  <li><strong>Shared Libraries:</strong> built multi-channel Slack logging in the common logging package and reusable filtering, sorting &amp; pagination extensions across services.</li>
+                  <li><strong>Accounting PoCs:</strong> implemented a <strong>Xero OAuth2 PoC</strong> (token rotation, idempotent writes, signed webhook verification) and a QuickBooks PoC.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="tech-row">
+              <span class="tag">.NET 10</span>
+              <span class="tag">ASP.NET Core</span>
+              <span class="tag">MediatR</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Event-Driven Microservices</span>
+              <span class="tag">Angular 19</span>
+              <span class="tag">RxJS</span>
+              <span class="tag">xUnit</span>
+              <span class="tag">Moq</span>
+            </div>
+          </article>
+
+          <!-- Leader Investment Group -->
+          <article class="exp-card reveal">
+            <div class="exp-top">
+              <div>
+                <div class="exp-company">
+                  <h3>Leader Investment Group (LIG)</h3>
+                  <span class="badge">Full-Time</span>
+                </div>
+                <div class="exp-role">Full-Stack Developer</div>
+              </div>
+              <span class="exp-date">Nov 2023 &ndash; Sep 2025</span>
+            </div>
+
+            <div class="perf-callout">
+              <div>
+                <strong>Code Refactoring &amp; Optimization:</strong> Eliminated N+1 queries with HashSet O(1) lookups, replaced multi-round-trip loops with a single optimized JOIN, and switched to BulkExtensions batch inserts.
+              </div>
+              <div class="perf-numbers">
+                <span class="perf-old">25 min</span>
+                <span>&rarr;</span>
+                <span class="perf-new">20 sec (~99% faster)</span>
+              </div>
+            </div>
+
+            <div class="exp-projects">
+              <div class="exp-subcard">
+                <h4>Cemetery Management System</h4>
+                <p>Comprehensive operations platform covering burial records, deceased data, and funeral prayer scheduling.</p>
+                <ul>
+                  <li>Full CRUD for burial &amp; deceased records</li>
+                  <li>Funeral prayer time/location scheduling &amp; allocation</li>
+                  <li>Integrated maps for mosques &amp; cemeteries</li>
+                  <li>Aligned with local regulations &amp; cultural practices</li>
+                </ul>
+              </div>
+
+              <div class="exp-subcard">
+                <h4>Enterprise Finance Management App</h4>
+                <p>Secure, high-throughput backend APIs powering an enterprise finance mobile application.</p>
+                <ul>
+                  <li>Designed &amp; built RESTful APIs for mobile workflows</li>
+                  <li>Tuned Oracle Database access using Dapper ORM</li>
+                  <li>Delivered accurate, timely financial reporting data</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="tech-row">
+              <span class="tag">.NET Core</span>
+              <span class="tag">ASP.NET Boilerplate</span>
+              <span class="tag">EF Core</span>
+              <span class="tag">Dapper ORM</span>
+              <span class="tag">SQL Server</span>
+              <span class="tag">Oracle Database</span>
+              <span class="tag">BulkExtensions</span>
+              <span class="tag">Angular</span>
+            </div>
+          </article>
+
+          <!-- Ma3n -->
+          <article class="exp-card reveal">
+            <div class="exp-top">
+              <div>
+                <div class="exp-company">
+                  <h3>Ma3n For Digital Transformation</h3>
+                  <span class="badge">Clinica</span>
+                </div>
+                <div class="exp-role">Junior Software Engineer</div>
+              </div>
+              <span class="exp-date">Jul 2023 &ndash; Sep 2023</span>
+            </div>
+
+            <p class="exp-summary">
+              Built <strong>Clinica</strong>: designed a database schema to store patient biometric measurements securely, implemented patient risk-ratio calculation algorithms, and integrated a healthcare UI presenting risk assessments and medical recommendations.
+            </p>
+
+            <div class="tech-row">
+              <span class="tag">Angular</span>
+              <span class="tag">PrimeNG</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">03 // Selected Builds</span>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Self-hosted database tooling, automated AI news pipelines, and systems-level experiments.</p>
+          </div>
+          <a class="btn btn-secondary" href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">All Repositories &rarr;</a>
+        </div>
+
+        <div class="projects-featured">
+          <!-- UniBase -->
+          <article class="project-card reveal">
+            <div class="project-head">
+              <div>
+                <h3 class="project-title">UniBase</h3>
+                <a class="project-url" href="https://unibase-web.pages.dev" target="_blank" rel="noopener">
+                  unibase-web.pages.dev
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>
+                </a>
+              </div>
+              <span class="project-date">Feb 2026 &ndash; Present</span>
+            </div>
+
+            <p class="project-desc">
+              Self-hosted web client to browse and query <strong>5 database engines</strong> — PostgreSQL, SQL Server, MySQL, MongoDB, and Redis — from one browser tab. A single <strong>Go</strong> server holds all drivers and serves the <strong>Angular</strong> app (~9,000 LOC).
+            </p>
+
+            <div class="guard-note">
+              <span>PROD SAFETY GUARD:</span> Connections tagged Prod display a red warning border and require explicit confirmation before any write or schema statement (<code>UPDATE</code>, <code>DELETE</code>, <code>DROP</code>, <code>ALTER</code>, <code>TRUNCATE</code>).
+            </div>
+
+            <ul class="project-highlights">
+              <li>Monaco SQL editor with <strong>cancellable queries</strong> and a 10-minute timeout</li>
+              <li>Result grid capped at 1,000 rows for predictable browser performance</li>
+              <li>Compass-style MongoDB document browser &amp; type-preserving Redis key editor</li>
+            </ul>
+
+            <div class="tech-row">
+              <span class="tag">Go</span>
+              <span class="tag">Angular</span>
+              <span class="tag">Monaco Editor</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">SQL Server</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Redis</span>
+            </div>
+          </article>
+
+          <!-- keepMeUpdated -->
+          <article class="project-card reveal">
+            <div class="project-head">
+              <div>
+                <h3 class="project-title">keepMeUpdated</h3>
+                <a class="project-url" href="https://keepmeupdated.pages.dev" target="_blank" rel="noopener">
+                  keepmeupdated.pages.dev
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>
+                </a>
+              </div>
+              <span class="project-date">Oct 2026 &ndash; Present</span>
+            </div>
+
+            <p class="project-desc">
+              Daily developer-news platform powered by a scheduled <strong>GitHub Actions</strong> pipeline that gathers articles from <strong>26 .NET and Angular sources</strong>, deduplicates reports of the same story into a single post, and generates an <strong>AI summary with Gemini</strong>.
+            </p>
+
+            <ul class="project-highlights">
+              <li><strong>345 posts</strong> built automatically from <strong>529 gathered articles</strong> so far</li>
+              <li><strong>Angular</strong> storefront with search, topic filters, and dark mode</li>
+              <li><strong>Admin panel</strong> (rich-text editor, source management, gather reports) secured via email-code sign-in &amp; <code>HttpOnly</code> session cookies</li>
+              <li>~7,800 lines of <strong>TypeScript</strong> backed by <strong>21 test files</strong></li>
+            </ul>
+
+            <div class="tech-row">
+              <span class="tag">Angular</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Gemini AI</span>
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">HttpOnly Auth</span>
+              <span class="tag">21 Test Suites</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Secondary Labs -->
+        <div class="projects-secondary">
+          <a class="mini-project reveal" href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">
+            <h4>
+              Isolation Lab
+              <span class="tag">SQL Server</span>
+            </h4>
+            <p>Hands-on exploration of SQL Server transaction isolation levels, locking behavior, dirty/non-repeatable reads, and concurrency anomalies.</p>
+          </a>
+
+          <a class="mini-project reveal" href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">
+            <h4>
+              Proxy Cache Lab
+              <span class="tag">Go</span>
+            </h4>
+            <p>HTTP caching proxy implementation in Go focused on request forwarding, cache headers, and low-level network concurrency.</p>
+          </a>
+
+          <a class="mini-project reveal" href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">
+            <h4>
+              Explore More on GitHub
+              <span class="tag">@dev-mahmoudhamed</span>
+            </h4>
+            <p>Browse source code, backend experiments, and architectural explorations across .NET, Go, and TypeScript.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Matrix -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">04 // Technical Matrix</span>
+            <h2 class="section-title">Tools &amp; Technologies</h2>
+            <p class="section-subtitle">Click a category to spotlight specific parts of my stack.</p>
+          </div>
+          <div class="skills-filter" role="group" aria-label="Filter skills by category">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="backend">Backend</button>
+            <button class="filter-btn" type="button" data-filter="frontend">Frontend</button>
+            <button class="filter-btn" type="button" data-filter="databases">Databases</button>
+            <button class="filter-btn" type="button" data-filter="devops">Tools &amp; Testing</button>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group reveal" data-category="backend">
+            <h3>Backend &amp; Architecture</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">C#</span>
+              <span class="skill-chip">.NET / ASP.NET Core</span>
+              <span class="skill-chip">Entity Framework Core</span>
+              <span class="skill-chip">Dapper ORM</span>
+              <span class="skill-chip">REST APIs</span>
+              <span class="skill-chip">Microservices</span>
+              <span class="skill-chip">CQRS (MediatR)</span>
+              <span class="skill-chip">abp.io</span>
+              <span class="skill-chip">Go</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal" data-category="frontend">
+            <h3>Frontend &amp; UI</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">Angular</span>
+              <span class="skill-chip">TypeScript</span>
+              <span class="skill-chip">JavaScript</span>
+              <span class="skill-chip">RxJS</span>
+              <span class="skill-chip">Reactive Forms</span>
+              <span class="skill-chip">Angular Material</span>
+              <span class="skill-chip">PrimeNG</span>
+              <span class="skill-chip">i18n / Localisation</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal" data-category="databases">
+            <h3>Databases</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">SQL Server</span>
+              <span class="skill-chip">MongoDB</span>
+              <span class="skill-chip">Oracle</span>
+              <span class="skill-chip">PostgreSQL</span>
+              <span class="skill-chip">MySQL</span>
+              <span class="skill-chip">Redis</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal" data-category="devops">
+            <h3>Tools &amp; Testing</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">Git / GitHub</span>
+              <span class="skill-chip">Docker</span>
+              <span class="skill-chip">CI/CD Pipelines</span>
+              <span class="skill-chip">Postman</span>
+              <span class="skill-chip">xUnit</span>
+              <span class="skill-chip">Moq</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & CS Foundations -->
+    <section class="section" id="foundations">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">05 // Foundations</span>
+            <h2 class="section-title">Education &amp; Continuous Learning</h2>
+            <p class="section-subtitle">Strong computer science fundamentals behind everyday engineering decisions.</p>
+          </div>
+        </div>
+
+        <div class="foundations-grid">
+          <div class="edu-card reveal">
+            <span class="badge">2021 &ndash; 2025</span>
+            <h3 style="margin-top:14px;">Bachelor of Computer Science</h3>
+            <p style="color:var(--text-muted); margin:0 0 18px;">Misr Higher Institute for Commerce &amp; Computers</p>
+            <p style="color:var(--text-muted); font-size:0.93rem; margin:0 0 22px;">
+              Alongside my degree, I worked through classic systems, databases, OS, and networking curricula (UC Berkeley CS61A/B/C, CS186, CS144, OSTEP) to ground my production backend work in first principles.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a class="btn btn-secondary" href="courses.html">Recommended CS Courses &rarr;</a>
+            </div>
+          </div>
+
+          <div class="shelf-card reveal">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+              <h3>CS Reading Shelf</h3>
+              <a class="project-url" href="books.html">View all 9 books &rarr;</a>
+            </div>
+            <p style="color:var(--text-muted); font-size:0.92rem; margin:6px 0 0;">
+              Core books on operating systems, database internals, C#, ASP.NET Core, API design, and algorithms that shaped how I write software.
+            </p>
+            <div class="book-strip">
+              <a class="book-thumb" href="books.html" title="Operating Systems: Three Easy Pieces">
+                <img src="Books/Operating Systems- Three Easy Pieces.jpg" alt="Operating Systems: Three Easy Pieces" loading="lazy">
+              </a>
+              <a class="book-thumb" href="books.html" title="Database System Concepts">
+                <img src="Books/Database System Concepts.jpg" alt="Database System Concepts" loading="lazy">
+              </a>
+              <a class="book-thumb" href="books.html" title="ASP.NET Core in Action">
+                <img src="Books/ASP.NET Core in Action, Second Edition.png" alt="ASP.NET Core in Action, Second Edition" loading="lazy">
+              </a>
+              <a class="book-thumb" href="books.html" title="C# 9.0 in a Nutshell">
+                <img src="Books/CSharp_9.0 in a Nutshell.jpg" alt="C# 9.0 in a Nutshell" loading="lazy">
+              </a>
+              <a class="book-thumb" href="books.html" title="Designing Web APIs">
+                <img src="Books/Designing Web APIs.jpg" alt="Designing Web APIs" loading="lazy">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div>
+            <span class="section-kicker">06 // Let's Build</span>
+            <h2 class="section-title">Open to meaningful engineering challenges.</h2>
+            <p class="section-subtitle">
+              Based in Egypt with full UK &amp; European business-hour overlap. Reach out for full-stack / backend engineering roles, architecture discussions, or technical collaborations.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;">
+              <a class="btn btn-primary" href="mailto:dev.mahmoudhamed@gmail.com">Send Email</a>
+              <a class="btn btn-secondary" href="cv.html">Open Printable CV</a>
+            </div>
+          </div>
+
+          <div class="contact-list">
+            <a class="contact-item" href="mailto:dev.mahmoudhamed@gmail.com">
+              <div class="contact-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>dev.mahmoudhamed@gmail.com</span>
+              </div>
+              <button class="copy-mini" type="button" data-copy="dev.mahmoudhamed@gmail.com">Copy</button>
+            </a>
+
+            <a class="contact-item" href="tel:+201146045778">
+              <div class="contact-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>+201146045778</span>
+              </div>
+              <button class="copy-mini" type="button" data-copy="+201146045778">Copy</button>
+            </a>
+
+            <a class="contact-item" href="https://www.linkedin.com/in/dev-mahmoudhamed" target="_blank" rel="noopener">
+              <div class="contact-left">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.3 18.3V10H5.7v8.3h2.6zM7 8.9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm11.3 9.4v-4.6c0-2.4-.5-4.2-3.3-4.2-1.3 0-2.2.7-2.6 1.4V10h-2.5v8.3h2.6v-4.1c0-1.1.2-2.1 1.5-2.1s1.3 1.2 1.3 2.2v4h3z"/></svg>
+                <span>linkedin.com/in/dev-mahmoudhamed</span>
+              </div>
+              <span class="mono" style="font-size:0.74rem; color:var(--text-subtle);">&nearr;</span>
+            </a>
+
+            <a class="contact-item" href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">
+              <div class="contact-left">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+                <span>github.com/dev-mahmoudhamed</span>
+              </div>
+              <span class="mono" style="font-size:0.74rem; color:var(--text-subtle);">&nearr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Mahmoud Hamed &middot; Full-Stack Developer</span>
+      <div class="footer-links">
+        <a href="cv.html">CV</a>
+        <a href="books.html">Books</a>
+        <a href="courses.html">Courses</a>
+        <a href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/dev-mahmoudhamed" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette -->
+  <div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Quick navigation">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="cmd-input" id="cmdInput" type="text" placeholder="Jump to section, project, CV, or action..." autocomplete="off">
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
 </html>

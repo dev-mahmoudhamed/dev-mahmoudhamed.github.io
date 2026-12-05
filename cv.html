@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahmoud Hamed - Full-Stack Developer (CV)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 13mm 15mm 13mm 15mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0f172a; }
+  body {
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    font-size: 9.1pt;
+    line-height: 1.38;
+    color: #111;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 24px;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    color: #f8fafc;
+    font-size: 13px;
+  }
+  .toolbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .t-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: #1e293b;
+    color: #f8fafc;
+  }
+  .t-btn:hover { background: #334155; }
+  .t-btn-primary {
+    background: #38bdf8;
+    border-color: #38bdf8;
+    color: #082f49;
+    font-weight: 600;
+  }
+  .t-btn-primary:hover { background: #7dd3fc; }
+
+  .sheet {
+    max-width: 210mm;
+    margin: 24px auto 48px;
+    padding: 13mm 15mm;
+    background: #fff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    border-radius: 6px;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; margin-bottom: 8pt; }
+  header h1 { font-size: 19pt; font-weight: 600; margin: 0; line-height: 1.15; }
+  header .title { font-size: 13pt; font-weight: 400; margin: 1pt 0 6pt; }
+  .contact { display: flex; justify-content: center; flex-wrap: wrap; gap: 3pt 14pt; font-size: 8.4pt; }
+  .contact span { display: inline-flex; align-items: center; gap: 4pt; }
+  .contact svg { width: 9pt; height: 9pt; fill: #111; }
+
+  section { margin-top: 9pt; }
+  h2 {
+    font-size: 11.5pt; font-weight: 600; margin: 0 0 4pt;
+    padding-bottom: 1.5pt; border-bottom: 1.4pt solid #111;
+  }
+  p { margin: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .row .date { white-space: nowrap; font-size: 8.6pt; }
+  .org { font-weight: 600; }
+
+  .skills td { padding: 0.6pt 0; vertical-align: top; }
+  .skills td:first-child { font-weight: 600; white-space: nowrap; padding-right: 10pt; }
+
+  .job { margin-top: 7pt; }
+  .job:first-of-type { margin-top: 0; }
+  .item { margin: 4pt 0 0 0; break-inside: avoid; }
+  .item > .head { font-weight: 600; display: flex; align-items: center; gap: 5pt; }
+  .item > .head::before { content: ""; width: 6.5pt; height: 6.5pt; border-radius: 50%; background: #111; display: inline-block; flex: none; }
+  .item > .head .date { margin-left: auto; font-weight: 400; }
+  .item > .body { padding-left: 11.5pt; }
+  ul { margin: 1pt 0 0; padding-left: 10pt; }
+  li { margin: 0.6pt 0; }
+  .item ul.sub { padding-left: 13pt; }
+  .tech { margin-top: 3pt; }
+  b, strong { font-weight: 600; }
+  .plink { display: inline-flex; align-items: center; gap: 3pt; }
+  .urls { display: flex; flex-wrap: wrap; gap: 0 5pt; align-items: baseline; font-size: 8.2pt; margin: 0 0 1pt; }
+  .url { color: #1a4fa0; text-decoration: underline; }
+  .ext { width: 7.5pt; height: 7.5pt; fill: none; stroke: #333; stroke-width: 2; vertical-align: middle; }
+  .more { margin-top: 5pt; font-size: 8.6pt; }
+  .more .url { white-space: nowrap; }
+
+  @media (max-width: 820px) {
+    .sheet { margin: 12px; padding: 18px; }
+    .row { flex-direction: column; gap: 2pt; }
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    .toolbar { display: none !important; }
+    .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span><strong>Mahmoud Hamed</strong> &middot; Curriculum Vitae</span>
+  <div class="toolbar-actions">
+    <a class="t-btn" href="index.html">&larr; Back to Portfolio</a>
+    <button class="t-btn t-btn-primary" type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</div>
+
+<main class="sheet">
+<header>
+  <h1>Mahmoud Hamed</h1>
+  <div class="title">Full-Stack Developer</div>
+  <div class="contact">
+    <span><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Egypt</span>
+    <span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>+201146045778</span>
+    <span><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:dev.mahmoudhamed@gmail.com">dev.mahmoudhamed@gmail.com</a></span>
+    <span><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.3 18.3V10H5.7v8.3h2.6zM7 8.9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm11.3 9.4v-4.6c0-2.4-.5-4.2-3.3-4.2-1.3 0-2.2.7-2.6 1.4V10h-2.5v8.3h2.6v-4.1c0-1.1.2-2.1 1.5-2.1s1.3 1.2 1.3 2.2v4h3z"/></svg><a class="url" href="https://www.linkedin.com/in/dev-mahmoudhamed" target="_blank" rel="noopener">linkedin.com/in/dev-mahmoudhamed</a></span>
+    <span><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><a class="url" href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">github.com/dev-mahmoudhamed</a></span>
+  </div>
+</header>
+
+<section>
+  <h2>Profile</h2>
+  <p>Full-stack developer with <b>3 years of experience</b> building production web applications with <b>C#, ASP.NET Core, Angular and TypeScript</b>. Currently building features end to end on a SaaS platform of <b>12 .NET microservices</b>, from MongoDB and SQL Server data models and REST APIs to Angular UIs, unit tests and CI pipelines. Strong focus on performance, clean architecture and maintainable code. <b>Works fully remotely with a UK-based product team</b>, with working hours that overlap UK and European business hours.</p>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="row"><span><b>Bachelor of Computer Science,</b><br>Misr Higher Institute for Commerce &amp; Computers</span><span class="date">2021 - 2025</span></div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <table class="skills">
+    <tr><td>Backend</td><td>C# | .NET / ASP.NET Core | Entity Framework Core | Dapper ORM | REST APIs | Microservices | CQRS (MediatR) | abp.io | Go</td></tr>
+    <tr><td>Frontend</td><td>Angular | TypeScript | JavaScript | RxJS | Reactive Forms | Angular Material | PrimeNG | i18n</td></tr>
+    <tr><td>Databases</td><td>SQL Server | MongoDB | Oracle</td></tr>
+    <tr><td>Tools</td><td>Git / GitHub | Docker | CI/CD Pipelines | Postman</td></tr>
+    <tr><td>Testing</td><td>xUnit | Moq</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Work Experience</h2>
+
+  <div class="job">
+    <div class="row"><span><span class="org">Oskfel Software</span>, Full-Stack Developer (Software Engineer) &middot; Remote</span><span class="date">Feb 2026 - Present</span></div>
+
+    <div class="item">
+      <div class="head">Baton &ndash; Construction Operations SaaS Platform</div>
+      <div class="body">
+        <p>Full-stack engineer on a multi-tenant SaaS platform that manages staff, projects, materials, attendance and safety, working across <b>12 .NET microservices</b> and the Angular front end.</p>
+        <ul>
+          <li><b>Fleet &amp; Staff modules:</b> redesigned both end to end &ndash; vehicles overview API, availability tracking and vehicle copy; staff profile, overview dashboard, wallchart and planner alerts, with unit tests and new Angular UIs.</li>
+          <li><b>Active Work:</b> built paginated, filterable search endpoints and downloadable readiness reports; introduced lightweight response models to <b>reduce memory use</b> and payload size.</li>
+          <li><b>CI quality:</b> added an automated <b>unit-test stage to all 12 service pipelines</b> using one shared YAML template.</li>
+          <li><b>Shared libraries:</b> added <b>multi-channel Slack logging</b> to the common logging package and reusable filtering, sorting and pagination extensions used across services.</li>
+          <li><b>Integrations:</b> built a <b>Xero OAuth2 proof of concept</b> (token refresh with rotation, idempotent writes, signed webhook verification) and a QuickBooks PoC.</li>
+          <li><b>Features:</b> near-miss safety reporting with attachments, material order/collection search and reports, priced-item archive &amp; restore, project file versioning, permission groups, attendance clock-in rules and full localisation coverage.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tech"><b>Technologies:</b> .NET 10, ASP.NET Core, MediatR, MongoDB, Event-Driven Microservices, Angular 19, RxJS, xUnit, Moq</p>
+  </div>
+
+  <div class="job">
+    <div class="row"><span><span class="org">Leader Investment Group - LIG</span>, Full-Stack Developer</span><span class="date">Nov 2023 - Sep 2025</span></div>
+
+    <div class="item">
+      <div class="head">Code Refactoring &amp; Optimization</div>
+      <div class="body">
+        <p>Refactored a legacy data-processing module to reduce end-to-end execution time from <b>25 minutes to 20 seconds</b> (&asymp;99% improvement).</p>
+        <ul class="sub">
+          <li><b>Eliminated N+1 queries:</b> preloaded datasets into a HashSet for O(1) lookups.</li>
+          <li><b>Single optimized JOIN:</b> replaced multi-round-trip loops with one lean query.</li>
+          <li><b>High-throughput batch inserts:</b> swapped per-record adds for BulkExtensions bulk operations.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="head">Cemetery Management System</div>
+      <div class="body">
+        <p>Developed a comprehensive system to streamline cemetery operations, covering burial records, deceased data and funeral prayer arrangements.</p>
+        <ul>
+          <li>Full CRUD management for burial and deceased records</li>
+          <li>Scheduling and allocation of funeral prayer time and location</li>
+          <li>Integrated maps for mosque and cemetery locations</li>
+          <li>Compliance with local regulations and cultural practices</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="head">Enterprise Finance Management App</div>
+      <div class="body">
+        <p>Built secure and efficient backend APIs for an enterprise finance management mobile application.</p>
+        <ul>
+          <li>Designed and implemented RESTful APIs to support mobile app functionality</li>
+          <li>Leveraged Dapper ORM for optimized data access with Oracle Database</li>
+          <li>Delivered accurate and timely financial data to client applications</li>
+          <li>Ensured high standards of code quality, security and performance</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tech"><b>Technologies:</b> .NET Core, ASP.NET Boilerplate, EF Core, Dapper ORM, SQL Server, Oracle Database, BulkExtensions, Angular</p>
+  </div>
+
+  <div class="job">
+    <div class="row"><span><span class="org">Ma3n For Digital Transformation</span>, Junior Software Engineer</span><span class="date">Jul 2023 - Sep 2023</span></div>
+    <div class="item">
+      <div class="head">Clinica</div>
+      <div class="body">
+        <ul>
+          <li>Designed and implemented a database to store patient data and biometric measurements securely.</li>
+          <li>Developed algorithms to calculate patient risk ratios based on the collected data.</li>
+          <li>Integrated a user-friendly interface that displays risk assessments and medical recommendations to healthcare professionals.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tech"><b>Technologies:</b> Angular, PrimeNG</p>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+
+  <div class="item">
+    <div class="head"><a class="plink" href="https://unibase-web.pages.dev" target="_blank" rel="noopener">UniBase<svg class="ext" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg></a><span class="date">Feb 2026 - Present</span></div>
+    <div class="body">
+      <div class="urls"><a class="url" href="https://unibase-web.pages.dev" target="_blank" rel="noopener">unibase-web.pages.dev</a></div>
+      <ul>
+        <li>Self-hosted web client to browse and query <b>5 database engines</b> &ndash; PostgreSQL, SQL Server, MySQL, MongoDB and Redis &ndash; from one browser tab. One <b>Go</b> server holds the drivers and serves the <b>Angular</b> app (&asymp;9,000 lines of code).</li>
+        <li><b>Production safety guard:</b> connections tagged Prod get a red warning border and <b>require confirmation before any write or schema statement</b> (UPDATE, DELETE, DROP, ALTER, TRUNCATE&hellip;).</li>
+        <li>Monaco SQL editor with cancellable queries and a 10-minute timeout, result grid capped at 1,000 rows, Compass-style MongoDB browser and a type-preserving Redis key editor.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="head"><a class="plink" href="https://keepmeupdated.pages.dev" target="_blank" rel="noopener">keepMeUpdated<svg class="ext" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg></a><span class="date">Oct 2026 - Present</span></div>
+    <div class="body">
+      <div class="urls"><a class="url" href="https://keepmeupdated.pages.dev" target="_blank" rel="noopener">keepmeupdated.pages.dev</a></div>
+      <ul>
+        <li>Daily developer-news site: a scheduled <b>GitHub Actions</b> job gathers articles from <b>26 .NET and Angular sources</b>, merges reports of the same story into one post and writes an <b>AI summary with Gemini</b> &ndash; 345 posts built from 529 articles so far.</li>
+        <li><b>Angular</b> site with search, topic filters and dark mode, plus an <b>admin panel</b> (rich-text editor, source management, gather reports) secured by email-code sign-in and HttpOnly session cookies; &asymp;7,800 lines of <b>TypeScript</b> with 21 test files.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="more">More projects, including Isolation Lab (SQL Server isolation levels) and Proxy Cache Lab (Go): <a class="url" href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">github.com/dev-mahmoudhamed</a></p>
+</section>
+</main>
+
+</body>
+</html>
