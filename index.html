@@ -179,47 +179,22 @@
         </div>
       </div>
       <div class="band-body">
-        <article class="project" aria-labelledby="p-unibase">
-          <h3 class="project-name" id="p-unibase">
-            <a href="https://unibase-web.pages.dev" target="_blank" rel="noopener">UniBase</a>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </h3>
-          <p class="project-built">Go and Angular, about 9,000 lines. <a href="https://github.com/dev-mahmoudhamed/UniBase" target="_blank" rel="noopener">Source</a></p>
-          <p class="desc">A self-hosted browser client for PostgreSQL, SQL Server, MySQL, MongoDB and Redis. One Go server holds the drivers and serves the Angular app, so every database is one tab away.</p>
-          <ul class="points">
-            <li><strong>Production guard.</strong> Prod connections get a red border and ask before any write or schema change runs.</li>
-            <li>Monaco SQL editor with cancellable queries and a 10-minute timeout.</li>
-            <li>Result grid capped at 1,000 rows, a MongoDB document browser and a type-aware Redis key editor.</li>
-          </ul>
-
-          <div class="mock" role="img" aria-label="UniBase editor on a Prod connection, showing a confirmation dialog before a DELETE runs.">
-            <div class="mock-bar" aria-hidden="true">
-              <span class="mock-conn">orders-db</span>
-              <span class="mock-engine">PostgreSQL</span>
-              <span class="mock-badge">Prod</span>
-            </div>
-            <pre class="mock-editor" aria-hidden="true"><span class="l"><span class="tok-com">-- archive old orders</span></span><span class="l"><span class="tok-kw">DELETE FROM</span> orders</span><span class="l"><span class="tok-kw">WHERE</span> created_at &lt; <span class="tok-str">'2024-01-01'</span>;</span></pre>
-            <div class="mock-dialog" aria-hidden="true">
-              <p>This will run <strong>DELETE</strong> on <b>orders-db</b>, a Prod connection.</p>
-              <div class="mock-actions"><span>Cancel</span><span class="danger">Run on Prod</span></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="project" aria-labelledby="p-kmu">
-          <h3 class="project-name" id="p-kmu">
-            <a href="https://keepmeupdated.pages.dev" target="_blank" rel="noopener">keepMeUpdated</a>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </h3>
-          <p class="project-built">Angular, Gemini and GitHub Actions. <a href="https://github.com/dev-mahmoudhamed/keepMeUpdated" target="_blank" rel="noopener">Source</a></p>
-          <p class="desc">A daily news site for .NET and Angular developers. A scheduled job gathers articles, merges reports of the same story into one post, and writes a short summary with Gemini.</p>
-          <ol class="flow" aria-label="How a day's posts are built">
-            <li><b>26</b><span>sources checked every day</span></li>
-            <li><b>529</b><span>articles gathered so far</span></li>
-            <li><b>345</b><span>posts published after merging duplicates</span></li>
-          </ol>
-          <p class="desc">The admin panel uses email-code sign-in and HttpOnly session cookies. About 7,800 lines of TypeScript with 21 test files.</p>
-        </article>
+        <ul class="projects">
+          <li class="project">
+            <h3 class="project-name">
+              <a href="https://unibase-web.pages.dev" target="_blank" rel="noopener">UniBase</a>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </h3>
+            <p class="desc">A self-hosted browser client for PostgreSQL, SQL Server, MySQL, MongoDB and Redis, built with Go and Angular. It asks for confirmation before any write runs on a production database.</p>
+          </li>
+          <li class="project">
+            <h3 class="project-name">
+              <a href="https://keepmeupdated.pages.dev" target="_blank" rel="noopener">keepMeUpdated</a>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </h3>
+            <p class="desc">A daily news site for .NET and Angular developers. It gathers articles from 26 sources, merges duplicate stories and writes a short summary of each with Gemini.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
