@@ -1,6 +1,20 @@
 {
   "posts": [
     {
+      "slug": "inside-unibase-go-angular",
+      "title": "Inside UniBase: One Origin, Session IDs, Long Polling and Virtual Scrolling",
+      "date": "2026-12-16",
+      "tags": [
+        "Go",
+        "Angular",
+        "Databases"
+      ],
+      "summary": "Four small tutorials from a Go + Angular learning project: serving Angular from Go, keeping database passwords off the wire, long polling for slow queries, and virtual scrolling for big results.",
+      "status": "published",
+      "minutes": 13,
+      "updated": "2026-12-16T19:21:43.281Z"
+    },
+    {
       "slug": "from-25-minutes-to-20-seconds",
       "title": "Cutting a Legacy .NET Batch Job from 25 Minutes to 20 Seconds",
       "date": "2026-11-18",
