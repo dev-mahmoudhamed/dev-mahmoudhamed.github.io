@@ -13,20 +13,6 @@
       "status": "published",
       "minutes": 2,
       "updated": "2026-12-16T00:00:00Z"
-    },
-    {
-      "slug": "one-xunit-pipeline-for-12-microservices",
-      "title": "Standardizing xUnit CI Pipelines Across 12 .NET Microservices",
-      "date": "2026-08-24",
-      "tags": [
-        ".NET",
-        "CI/CD",
-        "Testing"
-      ],
-      "summary": "Adding an automated unit-test stage across every Baton service using a single shared YAML template.",
-      "status": "published",
-      "minutes": 1,
-      "updated": "2026-12-16T00:00:00Z"
     }
   ]
 }
