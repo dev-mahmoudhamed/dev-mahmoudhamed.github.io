@@ -789,8 +789,6 @@ async function openPreview() {
   $('pvRead').textContent = `${readingMinutes(md)} min read`;
   $('pvTags').textContent = '';
   w.meta.tags.forEach((t) => $('pvTags').append(el('li', 'chip', t)));
-  $('pvSummary').querySelector('p').textContent = w.meta.summary;
-  $('pvSummary').hidden = !w.meta.summary;
   $('pvBody').innerHTML = renderPostHtml(md, { allowBlobImages: true });
   $('preview').hidden = false;
   document.body.classList.add('previewing');

@@ -195,7 +195,6 @@ import { publicPosts, readingMinutes } from './blog-core.js';
     document.title = 'Post not found | Mahmoud Hamed';
     $('articleTitle').textContent = 'This post does not exist';
     $('articleMeta').hidden = true;
-    $('articleSummary').hidden = true;
     $('articleAside').hidden = true;
     articleEl.querySelector('.author').hidden = true;
     $('articleBody').innerHTML = '<p>The link may be old or mistyped. <a href="blog.html">Browse all writing</a> instead.</p>';
@@ -226,8 +225,6 @@ import { publicPosts, readingMinutes } from './blog-core.js';
       .map((t) => `<li><a class="chip" href="blog.html?tag=${encodeURIComponent(t)}">${escapeHtml(t)}</a></li>`)
       .join('');
     $('articleMeta').hidden = false;
-    $('articleSummary').querySelector('p').textContent = post.summary || '';
-    $('articleSummary').hidden = !post.summary;
     $('articleBody').innerHTML = renderPostHtml(md);
 
     // Table of contents from the h2s
@@ -273,7 +270,7 @@ import { publicPosts, readingMinutes } from './blog-core.js';
   if (recentEl || listEl || articleEl) {
     const targets = [recentEl, listEl, articleEl && $('articleBody')].filter(Boolean);
     targets.forEach((el) => { el.innerHTML = '<p class="loading">Loading…</p>'; });
-    if (articleEl) { $('articleMeta').hidden = true; $('articleSummary').hidden = true; }
+    if (articleEl) { $('articleMeta').hidden = true; }
     fetch('posts/index.json', { cache: 'no-cache' })
       .then((res) => { if (!res.ok) throw new Error(`index ${res.status}`); return res.json(); })
       .then(async (index) => {

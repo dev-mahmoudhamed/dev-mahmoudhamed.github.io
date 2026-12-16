@@ -901,15 +901,6 @@ main:has(> .contact:last-child) + .site-footer { border-top: 0; }
 }
 .article-meta .chips { margin: 0; }
 
-.tldr {
-  margin: 26px 0 0;
-  padding: 18px 22px;
-  border: 1px solid color-mix(in srgb, var(--marker) 70%, var(--rule));
-  border-radius: var(--radius);
-  background: var(--marker-soft);
-}
-.tldr b { display: block; margin-bottom: 4px; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.tldr p { margin: 0; font-size: 1.02rem; }
 
 .prose {
   margin-top: 32px;
