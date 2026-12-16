@@ -213,6 +213,8 @@ mark,
   letter-spacing: 0.02em;
 }
 
+.brand-mark svg { width: 100%; height: 100%; fill: currentColor; }
+
 .nav-right { display: flex; align-items: center; gap: 6px; }
 
 .nav-links {
