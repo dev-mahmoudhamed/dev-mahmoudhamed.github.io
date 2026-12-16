@@ -129,7 +129,10 @@
 
       const h = t.match(/^(#{2,3})\s+(.*)$/);
       if (h) {
-        out.push(`<h${h[1].length}>${inlineMd(h[2])}</h${h[1].length}>`);
+        // "## 1. Title" gets its number as a small chip
+        const n = h[2].match(/^(\d+)\.\s+(.*)$/);
+        const text = n ? `<span class="num" aria-hidden="true">${n[1]}</span>${inlineMd(n[2])}` : inlineMd(h[2]);
+        out.push(`<h${h[1].length}>${text}</h${h[1].length}>`);
         i++;
         continue;
       }
@@ -161,54 +164,96 @@
   };
 
   /* ------------------------------------------------------------------
-     Writing lists (home + writing page)
+     Writing lists (home cards + writing page)
      ------------------------------------------------------------------ */
   const posts = (Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [])
     .slice()
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 
+  const postUrl = (post) => `post.html?slug=${encodeURIComponent(post.slug)}`;
+  const chipList = (post) => {
+    const tags = (post.tags || []).map((t) => `<li class="chip">${escapeHtml(t)}</li>`).join('');
+    return tags ? `<ul class="chips">${tags}</ul>` : '';
+  };
+
+  // Home: equal cards
+  const postCard = (post) => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <a class="post-card" href="${postUrl(post)}">
+        <span class="pc-meta">
+          <time datetime="${escapeHtml(post.date)}">${formatDate(post.date)}</time>
+          <span>${readingTime(post.content)}</span>
+        </span>
+        <span class="pc-title">${escapeHtml(post.title)}</span>
+        <span class="pc-sum">${escapeHtml(post.summary)}</span>
+        ${chipList(post)}
+      </a>`;
+    return li;
+  };
+
+  // Writing page: rows with a date column
   const postRow = (post) => {
     const li = document.createElement('li');
-    li.className = 'post-row';
-    const tags = (post.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
     li.innerHTML = `
-      <a href="post.html?slug=${encodeURIComponent(post.slug)}">
-        <time class="post-date" datetime="${escapeHtml(post.date)}">${formatDate(post.date, { year: 'numeric', month: 'short' })}</time>
-        <span>
-          <span class="post-title">${escapeHtml(post.title)}</span>
-          <span class="post-summary">${escapeHtml(post.summary)}</span>
-          ${tags ? `<span class="post-tags">${tags}</span>` : ''}
+      <a class="post-card" href="${postUrl(post)}">
+        <time class="date-col" datetime="${escapeHtml(post.date)}">
+          <b>${formatDate(post.date, { day: 'numeric' })}</b>
+          <span>${formatDate(post.date, { month: 'short', year: 'numeric' })}</span>
+        </time>
+        <span class="post-body">
+          <span class="pc-meta"><span>${readingTime(post.content)}</span></span>
+          <span class="pc-title">${escapeHtml(post.title)}</span>
+          <span class="pc-sum">${escapeHtml(post.summary)}</span>
+          ${chipList(post)}
         </span>
       </a>`;
     return li;
   };
 
   const recentEl = document.getElementById('recentPosts');
-  if (recentEl) posts.slice(0, 3).forEach((p) => recentEl.appendChild(postRow(p)));
+  if (recentEl) posts.slice(0, 3).forEach((p) => recentEl.appendChild(postCard(p)));
 
   const listEl = document.getElementById('postList');
   const filtersEl = document.getElementById('tagFilters');
+  const searchEl = document.getElementById('postSearch');
   if (listEl) {
-    const tags = ['All', ...new Set(posts.flatMap((p) => p.tags || []))];
+    const counts = new Map();
+    posts.forEach((p) => (p.tags || []).forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
     const params = new URLSearchParams(location.search);
-    let active = tags.includes(params.get('tag')) ? params.get('tag') : 'All';
+    let active = counts.has(params.get('tag')) ? params.get('tag') : 'All';
+
+    // Show the most used topics only (plus the one picked from a post link)
+    const topics = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([t]) => t);
+    if (active !== 'All' && !topics.includes(active)) topics.push(active);
 
     const render = () => {
+      const term = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const shown = posts.filter((p) =>
+        (active === 'All' || (p.tags || []).includes(active)) &&
+        (!term || `${p.title} ${p.summary} ${(p.tags || []).join(' ')}`.toLowerCase().includes(term)));
       listEl.innerHTML = '';
-      const shown = active === 'All' ? posts : posts.filter((p) => (p.tags || []).includes(active));
       if (!shown.length) {
-        listEl.innerHTML = '<li class="empty">No posts with this topic yet. Pick another topic above.</li>';
+        listEl.innerHTML = '<p class="empty">No posts match. Try another word or topic.</p>';
         return;
       }
-      shown.forEach((p) => listEl.appendChild(postRow(p)));
+      [...new Set(shown.map((p) => p.date.slice(0, 4)))].forEach((year) => {
+        const h = document.createElement('h2');
+        h.className = 'year';
+        h.textContent = year;
+        const ol = document.createElement('ol');
+        ol.className = 'post-list';
+        shown.filter((p) => p.date.startsWith(year)).forEach((p) => ol.appendChild(postRow(p)));
+        listEl.append(h, ol);
+      });
     };
 
     if (filtersEl) {
-      tags.forEach((tag) => {
+      [['All', posts.length], ...topics.map((t) => [t, counts.get(t)])].forEach(([tag, n]) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'filter';
-        b.textContent = tag;
+        b.innerHTML = `${escapeHtml(tag)} <small>${n}</small>`;
         b.setAttribute('aria-pressed', String(tag === active));
         b.addEventListener('click', () => {
           active = tag;
@@ -222,6 +267,7 @@
         filtersEl.appendChild(b);
       });
     }
+    if (searchEl) searchEl.addEventListener('input', render);
     render();
   }
 
@@ -239,6 +285,9 @@
       document.title = 'Post not found | Mahmoud Hamed';
       $('articleTitle').textContent = 'This post does not exist';
       $('articleMeta').hidden = true;
+      $('articleSummary').hidden = true;
+      $('articleAside').hidden = true;
+      articleEl.querySelector('.author').hidden = true;
       $('articleBody').innerHTML = '<p>The link may be old or mistyped. <a href="blog.html">Browse all writing</a> instead.</p>';
     } else {
       document.title = `${post.title} | Mahmoud Hamed`;
@@ -249,16 +298,49 @@
       $('articleDate').setAttribute('datetime', post.date);
       $('articleReadTime').textContent = readingTime(post.content);
       $('articleTags').innerHTML = (post.tags || [])
-        .map((t) => `<a class="tag" href="blog.html?tag=${encodeURIComponent(t)}">${escapeHtml(t)}</a>`)
+        .map((t) => `<li><a class="chip" href="blog.html?tag=${encodeURIComponent(t)}">${escapeHtml(t)}</a></li>`)
         .join('');
+      $('articleSummary').querySelector('p').textContent = post.summary;
       $('articleBody').innerHTML = renderMarkdown(post.content);
+
+      // Table of contents from the h2s
+      const heads = [...$('articleBody').querySelectorAll('h2')];
+      heads.forEach((h, i) => { h.id = `section-${i + 1}`; });
+      const toc = $('toc');
+      if (heads.length > 1) {
+        const label = (h) => {
+          const num = h.querySelector('.num');
+          const copy = h.cloneNode(true);
+          copy.querySelectorAll('.num').forEach((x) => x.remove());
+          return `${num ? `${num.textContent}. ` : ''}${copy.textContent.trim()}`;
+        };
+        toc.innerHTML = heads.map((h) => `<li><a href="#${h.id}">${escapeHtml(label(h))}</a></li>`).join('');
+        if ('IntersectionObserver' in window) {
+          const links = new Map([...toc.querySelectorAll('a')].map((a) => [a.getAttribute('href').slice(1), a]));
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+              if (!e.isIntersecting) return;
+              links.forEach((a, id) => a.classList.toggle('is-active', id === e.target.id));
+            });
+          }, { rootMargin: '-20% 0px -70% 0px' });
+          heads.forEach((h) => io.observe(h));
+        }
+      } else {
+        $('tocBox').hidden = true;
+      }
+
+      // Share links
+      const pageUrl = `${location.origin}${location.pathname}?slug=${encodeURIComponent(post.slug)}`;
+      $('shareCopy').dataset.copy = pageUrl;
+      $('shareLinkedIn').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
+      $('shareX').href = `https://x.com/intent/post?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(post.title)}`;
 
       const nav = $('postNav');
       const newer = posts[idx - 1];
       const older = posts[idx + 1];
       nav.innerHTML =
-        (newer ? `<a class="newer" href="post.html?slug=${encodeURIComponent(newer.slug)}"><small>Newer</small><b>${escapeHtml(newer.title)}</b></a>` : '') +
-        (older ? `<a class="older" href="post.html?slug=${encodeURIComponent(older.slug)}"><small>Older</small><b>${escapeHtml(older.title)}</b></a>` : '');
+        (newer ? `<a class="newer" href="${postUrl(newer)}"><small>Newer</small><b>${escapeHtml(newer.title)}</b></a>` : '') +
+        (older ? `<a class="older" href="${postUrl(older)}"><small>Older</small><b>${escapeHtml(older.title)}</b></a>` : '');
     }
   }
 

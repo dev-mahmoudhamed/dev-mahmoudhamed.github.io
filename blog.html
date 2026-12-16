@@ -52,10 +52,14 @@
     </section>
 
     <section class="page-body" aria-label="All posts">
-      <div class="narrow">
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="postSearch" placeholder="Search posts" aria-label="Search posts">
+        </label>
         <div class="filters" id="tagFilters" role="group" aria-label="Filter posts by topic"></div>
-        <ol class="posts" id="postList"></ol>
       </div>
+      <div id="postList"></div>
     </section>
   </main>
 

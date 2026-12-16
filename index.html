@@ -65,6 +65,7 @@
   <main id="main">
     <!-- Hero -->
     <section class="wrap hero" aria-labelledby="hero-title">
+      <span class="status">Open to remote .NET and Angular roles</span>
       <h1 class="display" id="hero-title">I make slow backends fast and risky tools safe.</h1>
 
       <p class="hero-lede">
@@ -77,15 +78,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           Email me
         </a>
-        <a class="btn" href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
-          GitHub
+        <a class="btn" href="cv.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+          View CV
         </a>
-        <a class="btn" href="https://www.linkedin.com/in/dev-mahmoudhamed" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.3 18.3V10H5.7v8.3h2.6zM7 8.9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm11.3 9.4v-4.6c0-2.4-.5-4.2-3.3-4.2-1.3 0-2.2.7-2.6 1.4V10h-2.5v8.3h2.6v-4.1c0-1.1.2-2.1 1.5-2.1s1.3 1.2 1.3 2.2v4h3z"/></svg>
-          LinkedIn
-        </a>
-        <a class="btn" href="cv.html">View CV</a>
+        <a class="icon-btn" href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/dev-mahmoudhamed" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.3 18.3V10H5.7v8.3h2.6zM7 8.9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm11.3 9.4v-4.6c0-2.4-.5-4.2-3.3-4.2-1.3 0-2.2.7-2.6 1.4V10h-2.5v8.3h2.6v-4.1c0-1.1.2-2.1 1.5-2.1s1.3 1.2 1.3 2.2v4h3z"/></svg></a>
         <span class="where">Based in Egypt, working UK and EU hours</span>
       </div>
 
@@ -122,23 +120,27 @@
           <li><strong>Looping queries</strong><span>Replaced per-row fetches with a single JOIN that returns only the columns the job uses.</span></li>
           <li><strong>Row-by-row inserts</strong><span>Switched to bulk inserts with BulkExtensions, which removed most of the change-tracking overhead.</span></li>
         </ul>
-        <p class="race-foot"><a href="post.html?slug=from-25-minutes-to-20-seconds">Read how I found and fixed it</a></p>
+        <p class="race-foot"><a href="post.html?slug=from-25-minutes-to-20-seconds">Read how I found and fixed it &rarr;</a></p>
       </figure>
     </section>
 
     <!-- Work -->
-    <section class="wrap band" id="work" aria-labelledby="work-title">
-      <div class="band-head">
-        <div>
-          <h2 class="band-title" id="work-title">Work</h2>
-          <p class="band-note">Three teams since 2023. <a href="cv.html">Read the full CV</a></p>
+    <section class="sec alt" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="num" aria-hidden="true">01</span>
+            <h2 class="sec-title" id="work-title">Work</h2>
+            <p class="sec-note">Three teams since 2023.</p>
+          </div>
+          <a class="sec-link" href="cv.html">Read the full CV &rarr;</a>
         </div>
-      </div>
-      <div class="band-body">
-        <ol class="timeline" reversed>
+        <ol class="jobs" reversed>
           <li class="job is-current">
-            <span class="job-when">Feb 2026 to now, remote</span>
-            <h3 class="job-role">Full-stack developer <span class="job-org">at Oskfel Software</span></h3>
+            <div class="job-top">
+              <h3 class="job-role">Full-stack developer <span class="job-org">Oskfel Software</span></h3>
+              <span class="job-when"><span class="now">Now</span>Feb 2026 &ndash; present &middot; remote</span>
+            </div>
             <p>I build features end to end on Baton, a construction operations SaaS used to run staff, projects, materials and safety. The platform spans <mark>12 .NET microservices</mark>, MongoDB and Angular 19.</p>
             <ul>
               <li>Redesigned the fleet and staff modules, from the overview APIs to new Angular screens, with unit tests.</li>
@@ -146,86 +148,106 @@
               <li>Built Xero and QuickBooks OAuth2 proofs of concept with token rotation, idempotent writes and signed webhooks.</li>
               <li>Added multi-channel Slack logging and shared paging, sorting and filtering helpers used across services.</li>
             </ul>
-            <p class="job-stack">.NET 10, ASP.NET Core, MediatR, MongoDB, Angular 19, RxJS, xUnit, Moq</p>
+            <ul class="chips" aria-label="Stack"><li class="chip">.NET 10</li><li class="chip">ASP.NET Core</li><li class="chip">MediatR</li><li class="chip">MongoDB</li><li class="chip">Angular 19</li><li class="chip">RxJS</li><li class="chip">xUnit</li><li class="chip">Moq</li></ul>
           </li>
 
           <li class="job">
-            <span class="job-when">Nov 2023 to Sep 2025</span>
-            <h3 class="job-role">Full-stack developer <span class="job-org">at Leader Investment Group</span></h3>
+            <div class="job-top">
+              <h3 class="job-role">Full-stack developer <span class="job-org">Leader Investment Group</span></h3>
+              <span class="job-when">Nov 2023 &ndash; Sep 2025</span>
+            </div>
             <p>Rewrote a legacy data-processing module so a run that took <mark>25 minutes now takes 20 seconds</mark>.</p>
-            <ul>
-              <li>Built a cemetery management system for burial records, deceased data and funeral prayer scheduling, with maps for mosques and cemeteries.</li>
-              <li>Wrote the REST APIs behind an enterprise finance mobile app, using Dapper on Oracle.</li>
-            </ul>
-            <p class="job-stack">.NET Core, ASP.NET Boilerplate, EF Core, Dapper, SQL Server, Oracle, Angular</p>
+            <details>
+              <summary><span class="show-more">Show details</span><span class="show-less">Hide details</span></summary>
+              <ul>
+                <li>Built a cemetery management system for burial records, deceased data and funeral prayer scheduling, with maps for mosques and cemeteries.</li>
+                <li>Wrote the REST APIs behind an enterprise finance mobile app, using Dapper on Oracle.</li>
+              </ul>
+            </details>
+            <ul class="chips" aria-label="Stack"><li class="chip">.NET Core</li><li class="chip">ASP.NET Boilerplate</li><li class="chip">EF Core</li><li class="chip">Dapper</li><li class="chip">SQL Server</li><li class="chip">Oracle</li><li class="chip">Angular</li></ul>
           </li>
 
           <li class="job">
-            <span class="job-when">Jul 2023 to Sep 2023</span>
-            <h3 class="job-role">Junior software engineer <span class="job-org">at Ma3n For Digital Transformation</span></h3>
+            <div class="job-top">
+              <h3 class="job-role">Junior software engineer <span class="job-org">Ma3n For Digital Transformation</span></h3>
+              <span class="job-when">Jul 2023 &ndash; Sep 2023</span>
+            </div>
             <p>Built Clinica: the database for patient biometrics, the risk-ratio calculations, and the Angular and PrimeNG screens clinicians use to read them.</p>
-            <p class="job-stack">Angular, PrimeNG</p>
+            <ul class="chips" aria-label="Stack"><li class="chip">Angular</li><li class="chip">PrimeNG</li></ul>
           </li>
         </ol>
       </div>
     </section>
 
     <!-- Projects -->
-    <section class="wrap band" id="projects" aria-labelledby="projects-title">
-      <div class="band-head">
-        <div>
-          <h2 class="band-title" id="projects-title">Projects</h2>
-          <p class="band-note">What I build outside work. <a href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">More on GitHub</a></p>
+    <section class="sec" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="num" aria-hidden="true">02</span>
+            <h2 class="sec-title" id="projects-title">Projects</h2>
+            <p class="sec-note">What I build outside work.</p>
+          </div>
+          <a class="sec-link" href="https://github.com/dev-mahmoudhamed" target="_blank" rel="noopener">More on GitHub &rarr;</a>
         </div>
-      </div>
-      <div class="band-body">
         <ul class="projects">
-          <li class="project">
-            <h3 class="project-name">
-              <a href="https://dawwn.pages.dev" target="_blank" rel="noopener">Dawwn <span lang="ar" dir="rtl">دوّن</span></a>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </h3>
-            <p class="desc">A free Arabic planner for your week and your day, with a weekly schedule, a Today list, Hijri dates and prayer times. Built with Angular and Cloudflare; data stays on the device, with an optional Google Drive backup and push reminders.</p>
+          <li class="project wide">
+            <div class="project-top">
+              <h3 class="project-name">Dawwn <span lang="ar" dir="rtl">دوّن</span></h3>
+              <span class="badge">New &middot; Live</span>
+            </div>
+            <p>A free Arabic planner for your week and your day, with a weekly schedule, a Today list, Hijri dates and prayer times. Data stays on the device, with an optional Google Drive backup and push reminders.</p>
+            <ul class="chips" aria-label="Stack"><li class="chip">Angular 22</li><li class="chip">Tailwind 4</li><li class="chip">Cloudflare</li><li class="chip">PWA</li><li class="chip">Web Push</li></ul>
+            <div class="project-links"><a href="https://dawwn.pages.dev" target="_blank" rel="noopener">Visit Dawwn &nearr;</a></div>
           </li>
           <li class="project">
-            <h3 class="project-name">
-              <a href="https://unibase-web.pages.dev" target="_blank" rel="noopener">UniBase</a>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </h3>
-            <p class="desc">A self-hosted browser client for PostgreSQL, SQL Server, MySQL, MongoDB and Redis, built with Go and Angular. It asks for confirmation before any write runs on a production database.</p>
+            <div class="project-top">
+              <h3 class="project-name">UniBase</h3>
+              <span class="badge">Live</span>
+            </div>
+            <p>A self-hosted browser client for PostgreSQL, SQL Server, MySQL, MongoDB and Redis. It asks for confirmation before any write runs on a production database.</p>
+            <ul class="chips" aria-label="Stack"><li class="chip">Go</li><li class="chip">Angular</li><li class="chip">5 databases</li></ul>
+            <div class="project-links"><a href="https://unibase-web.pages.dev" target="_blank" rel="noopener">Visit UniBase &nearr;</a></div>
           </li>
           <li class="project">
-            <h3 class="project-name">
-              <a href="https://keepmeupdated.pages.dev" target="_blank" rel="noopener">keepMeUpdated</a>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </h3>
-            <p class="desc">A daily news site for .NET and Angular developers. It gathers articles from 26 sources, merges duplicate stories and writes a short summary of each with Gemini.</p>
+            <div class="project-top">
+              <h3 class="project-name">keepMeUpdated</h3>
+              <span class="badge">Live</span>
+            </div>
+            <p>A daily news site for .NET and Angular developers. It gathers articles from 26 sources, merges duplicate stories and writes a short summary of each with Gemini.</p>
+            <ul class="chips" aria-label="Stack"><li class="chip">Gemini</li><li class="chip">26 sources</li><li class="chip">Daily</li></ul>
+            <div class="project-links"><a href="https://keepmeupdated.pages.dev" target="_blank" rel="noopener">Visit keepMeUpdated &nearr;</a></div>
           </li>
         </ul>
       </div>
     </section>
 
     <!-- Writing -->
-    <section class="wrap band" id="writing" aria-labelledby="writing-title">
-      <div class="band-head">
-        <div>
-          <h2 class="band-title" id="writing-title">Writing</h2>
-          <p class="band-note">Notes from production work on performance, databases and tooling.</p>
+    <section class="sec alt" id="writing" aria-labelledby="writing-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="num" aria-hidden="true">03</span>
+            <h2 class="sec-title" id="writing-title">Writing</h2>
+            <p class="sec-note">Notes from production work on performance, databases and tooling.</p>
+          </div>
+          <a class="sec-link" href="blog.html">See all posts &rarr;</a>
         </div>
-      </div>
-      <div class="band-body">
-        <ol class="posts" id="recentPosts"></ol>
-        <a class="more-link" href="blog.html">See all posts</a>
+        <ul class="post-grid" id="recentPosts"></ul>
       </div>
     </section>
 
     <!-- Contact -->
-    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
-      <h2 class="contact-title" id="contact-title">Hiring for .NET or Angular work? Let's talk.</h2>
-      <p>Email is the fastest way to reach me. I'm also on GitHub, LinkedIn and Goodreads.</p>
-      <div class="email-row">
-        <a class="email" href="mailto:dev.mahmoudhamed@gmail.com">dev.mahmoudhamed@gmail.com</a>
-        <button class="copy-btn" type="button" data-copy="dev.mahmoudhamed@gmail.com" data-copy-label="Email address copied">Copy</button>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <span class="num" aria-hidden="true">04</span>
+        <h2 class="contact-title" id="contact-title">Hiring for .NET or Angular work? Let's talk.</h2>
+        <p>Email is the fastest way to reach me. I'm also on GitHub, LinkedIn and Goodreads.</p>
+        <div class="contact-row">
+          <a class="btn" href="mailto:dev.mahmoudhamed@gmail.com">dev.mahmoudhamed@gmail.com</a>
+          <button class="btn ghost" type="button" data-copy="dev.mahmoudhamed@gmail.com" data-copy-label="Email address copied">Copy email</button>
+          <a class="btn ghost" href="https://www.linkedin.com/in/dev-mahmoudhamed" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
       </div>
     </section>
   </main>
