@@ -15,20 +15,6 @@
       "updated": "2026-12-16T00:00:00Z"
     },
     {
-      "slug": "prod-safety-guard-in-unibase",
-      "title": "Why I Built a Production Safety Guard into UniBase",
-      "date": "2026-10-12",
-      "tags": [
-        "Go",
-        "Databases",
-        "Tooling"
-      ],
-      "summary": "Designing a browser-based client for 5 database engines where Prod connections visibly warn you before writes or schema changes.",
-      "status": "published",
-      "minutes": 1,
-      "updated": "2026-12-16T00:00:00Z"
-    },
-    {
       "slug": "one-xunit-pipeline-for-12-microservices",
       "title": "Standardizing xUnit CI Pipelines Across 12 .NET Microservices",
       "date": "2026-08-24",
