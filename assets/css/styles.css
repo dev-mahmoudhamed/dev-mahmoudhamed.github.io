@@ -210,14 +210,13 @@ mark,
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  background: #16203a; /* same navy tile as the favicon, in both themes */
 }
+[data-theme="dark"] .brand-mark { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
 
-.brand-mark svg { width: 100%; height: 100%; fill: currentColor; }
+.brand-mark svg { width: 100%; height: 100%; }
+.brand-mark .bm-braces { fill: none; stroke: #ffffff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.brand-mark .bm-meem { fill: #ffe066; }
 
 .nav-right { display: flex; align-items: center; gap: 6px; }
 
