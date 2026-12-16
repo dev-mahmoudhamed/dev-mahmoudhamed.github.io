@@ -1,0 +1,46 @@
+{
+  "posts": [
+    {
+      "slug": "from-25-minutes-to-20-seconds",
+      "title": "Cutting a Legacy .NET Batch Job from 25 Minutes to 20 Seconds",
+      "date": "2026-11-18",
+      "tags": [
+        ".NET",
+        "Performance",
+        "SQL Server"
+      ],
+      "summary": "How eliminating N+1 queries, replacing loops with a single JOIN, and batching inserts cut execution time by ~99%.",
+      "status": "published",
+      "minutes": 2,
+      "updated": "2026-12-16T00:00:00Z"
+    },
+    {
+      "slug": "prod-safety-guard-in-unibase",
+      "title": "Why I Built a Production Safety Guard into UniBase",
+      "date": "2026-10-12",
+      "tags": [
+        "Go",
+        "Databases",
+        "Tooling"
+      ],
+      "summary": "Designing a browser-based client for 5 database engines where Prod connections visibly warn you before writes or schema changes.",
+      "status": "published",
+      "minutes": 1,
+      "updated": "2026-12-16T00:00:00Z"
+    },
+    {
+      "slug": "one-xunit-pipeline-for-12-microservices",
+      "title": "Standardizing xUnit CI Pipelines Across 12 .NET Microservices",
+      "date": "2026-08-24",
+      "tags": [
+        ".NET",
+        "CI/CD",
+        "Testing"
+      ],
+      "summary": "Adding an automated unit-test stage across every Baton service using a single shared YAML template.",
+      "status": "published",
+      "minutes": 1,
+      "updated": "2026-12-16T00:00:00Z"
+    }
+  ]
+}

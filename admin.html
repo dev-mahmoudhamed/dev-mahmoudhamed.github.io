@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor | Mahmoud Hamed</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f3f5f8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <script>(function(){var t;try{t=localStorage.getItem('mh-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin">
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Mahmoud Hamed, home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path transform="translate(8.05 48.9) scale(0.085 -0.085) translate(-25 0)" d="M25 0 133 180Q143 160 163 150Q183 140 201 140H358L418 0ZM418.3 0Q371.5 0 332.8 23Q294 46 270.5 84.9Q247 123.8 247 170Q247 217 268 252.5Q289 288 322.5 310Q356 332 391 338Q396 355 410.5 373Q425 391 432 398Q514 349 551 295Q588 241 588 170Q588 123 565 84.5Q542 46 503.5 23Q465 0 418.3 0ZM418 140Q431 140 439 148.7Q447 157.4 447 170Q447 182.6 439 191.3Q431 200 418 200Q405 200 396 191.3Q387 182.6 387 170Q387 157.4 396 148.7Q405 140 418 140Z"/></svg></span>
+        <span>Editor</span>
+      </a>
+      <div class="nav-right">
+        <span class="admin-who" id="adminWho" hidden></span>
+        <button class="btn btn-sm" type="button" id="signOutBtn" hidden>Sign out</button>
+        <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Sign in -->
+    <section class="wrap screen" data-screen="signin" hidden>
+      <form class="signin-card" id="signinForm">
+        <h1 class="page-title">Sign in</h1>
+        <p class="signin-note" id="signinNote" role="alert" hidden></p>
+        <label class="field">
+          <span>GitHub token</span>
+          <input type="password" id="tokenInput" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+        </label>
+        <button class="btn btn-primary" type="submit" id="signinBtn">Sign in</button>
+        <details class="help">
+          <summary>How to create the token</summary>
+          <ol>
+            <li>On GitHub, open Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
+            <li>Repository access: <b>Only select repositories</b> → <code>dev-mahmoudhamed.github.io</code>.</li>
+            <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+            <li>Expiration: up to a year. Copy the token and paste it here. It stays in this browser only.</li>
+          </ol>
+        </details>
+      </form>
+    </section>
+
+    <!-- Posts list -->
+    <section class="wrap screen" data-screen="list" hidden>
+      <div class="list-head">
+        <h1 class="page-title">Posts</h1>
+        <button class="btn btn-primary" type="button" id="newPostBtn">+ New post</button>
+      </div>
+      <div class="toolbar">
+        <div class="filters" id="statusTabs" role="group" aria-label="Show">
+          <button class="filter" type="button" data-status="all" aria-pressed="true">All <small>0</small></button>
+          <button class="filter" type="button" data-status="published" aria-pressed="false">Published <small>0</small></button>
+          <button class="filter" type="button" data-status="draft" aria-pressed="false">Drafts <small>0</small></button>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="listSearch" placeholder="Search posts" aria-label="Search posts">
+        </label>
+      </div>
+      <div class="table-scroll">
+        <table class="posts-table">
+          <thead><tr><th>Title</th><th>Status</th><th>Date</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="postRows"></tbody>
+        </table>
+      </div>
+      <p class="loading" id="listState" hidden></p>
+    </section>
+
+    <!-- Writing screen (filled by admin-editor.js) -->
+    <section class="screen write-screen" data-screen="write" hidden>
+      <div class="write-bar">
+        <div class="write-bar-inner">
+          <button class="btn btn-sm" type="button" id="backBtn">← Posts</button>
+          <span class="pill pill-new" id="writeStatus">New</span>
+          <span class="save-state" id="saveState"></span>
+          <span class="spacer"></span>
+          <button class="btn btn-sm" type="button" id="previewBtn">Preview</button>
+          <button class="icon-btn" type="button" id="settingsBtn" aria-label="Post settings" title="Post settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          </button>
+          <button class="btn btn-sm" type="button" id="saveDraftBtn">Save draft</button>
+          <button class="btn btn-sm btn-primary" type="button" id="publishBtn">Publish…</button>
+        </div>
+        <div class="editor-toolbar" id="editorToolbar"></div>
+      </div>
+      <div class="write-page">
+        <div class="notice" id="publishedNotice" role="status" hidden>
+          <span id="publishedText"></span>
+          <a class="btn btn-sm" id="publishedView" target="_blank" rel="noopener">View on site</a>
+        </div>
+        <textarea class="title-input" id="titleInput" rows="1" placeholder="Title" dir="auto" aria-label="Title"></textarea>
+        <div class="prose editor-body" id="editorBody"><p class="loading">Loading the editor…</p></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="box" id="confirmDialog">
+    <form method="dialog">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmText"></p>
+      <div class="box-actions">
+        <button class="btn" value="cancel" type="submit" id="confirmCancel">Cancel</button>
+        <button class="btn btn-primary" value="ok" type="submit" id="confirmOk">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="box publish-box" id="publishDialog">
+    <form method="dialog" id="publishForm">
+      <h2 id="publishTitle">Publish</h2>
+      <label class="field">
+        <span>Summary <small id="summaryCount">0 / 160</small></span>
+        <textarea id="summaryInput" rows="3" maxlength="160" dir="auto"></textarea>
+      </label>
+      <div class="field">
+        <span>Tags</span>
+        <div class="tag-input">
+          <ul class="chips" id="tagChips"></ul>
+          <input type="text" id="tagInput" list="tagSuggestions" placeholder="Add a tag, then Enter" aria-label="Add a tag">
+          <datalist id="tagSuggestions"></datalist>
+        </div>
+      </div>
+      <label class="field">
+        <span>Link</span>
+        <input type="text" id="slugInput" spellcheck="false" pattern="[a-z0-9-]+" aria-describedby="slugHint">
+        <small id="slugHint"></small>
+      </label>
+      <label class="field">
+        <span>Date</span>
+        <input type="date" id="dateInput">
+      </label>
+      <p class="box-warn" id="publishWarn" hidden></p>
+      <p class="box-error" id="publishError" role="alert" hidden></p>
+      <div class="box-actions">
+        <button class="btn" value="cancel" type="submit" formnovalidate>Cancel</button>
+        <button class="btn btn-primary" value="ok" type="submit" id="publishOk">Publish now</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="box" id="conflictDialog">
+    <form method="dialog">
+      <h2>Changed elsewhere</h2>
+      <p>This post changed elsewhere since you opened it. Reload to get the latest version (your changes here will be lost), or copy your text first.</p>
+      <div class="box-actions">
+        <button class="btn" value="cancel" type="submit">Close</button>
+        <button class="btn" value="copy" type="submit">Copy my text</button>
+        <button class="btn btn-primary" value="reload" type="submit">Reload</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="preview" id="preview" role="dialog" aria-modal="true" aria-label="Preview" hidden>
+    <div class="preview-bar">
+      <span>Preview</span>
+      <button class="btn btn-sm" type="button" id="previewClose">Close</button>
+    </div>
+    <div class="wrap preview-page">
+      <article class="article">
+        <h1 class="article-title" id="pvTitle"></h1>
+        <div class="article-meta">
+          <time id="pvDate"></time>
+          <span id="pvRead"></span>
+          <ul class="chips" id="pvTags"></ul>
+        </div>
+        <div class="tldr" id="pvSummary"><b>In short</b><p></p></div>
+        <div class="prose" id="pvBody"></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

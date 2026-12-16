@@ -8,17 +8,17 @@ Personal site of Mahmoud Hamed: portfolio, writing, books and CV. Plain HTML, CS
 | --- | --- |
 | `index.html` | Home: hero with the batch-job replay, work, projects, writing, toolbox, contact |
 | `blog.html` | All posts, filterable by tag (`blog.html?tag=Go`) |
-| `post.html` | Renders one post from `posts/posts.js` (`post.html?slug=...`) |
+| `post.html` | Renders one post from `posts/<slug>.md` (`post.html?slug=...`) |
+| `admin.html` | Hidden editor for writing and publishing posts (not linked anywhere) |
 | `books.html` | Books grouped by subject |
 | `cv.html` | Printable CV (use the browser's Print, Save as PDF) |
 | `404.html` | Served by GitHub Pages for unknown paths |
 
 ## Publish a post
 
-1. Add an object to the top of `window.BLOG_POSTS` in `posts/posts.js` with a unique `slug`, `title`, `date` (`YYYY-MM-DD`), `tags`, `summary` and Markdown `content`.
-2. Add the post URL to `sitemap.xml`.
+Open `/admin.html` and sign in with a fine-grained GitHub token limited to this repository, with "Contents: Read and write". The editor saves each action as one commit to `main`.
 
-The renderer supports `##`/`###` headings, paragraphs, `-` and `1.` lists, `>` quotes, fenced code blocks, links, `**bold**`, `*italic*` and `` `code` ``.
+Posts live in `posts/index.json` (the list: title, date, tags, summary, published or draft) and `posts/<slug>.md` (the body, Markdown). Images go in `posts/images/<slug>/`. Drafts are hidden from the site but visible in the public repo.
 
 ## Run locally
 
@@ -34,3 +34,11 @@ Then open http://localhost:8000.
 - The theme follows the system until a visitor picks one with the toggle (stored as `mh-theme` in localStorage).
 - Type: Geist for everything, Geist Mono for code and timings.
 - `assets/og.png` is the link-preview image (1200 × 630).
+
+## Tests
+
+```sh
+node --test "tests/*.test.mjs"
+```
+
+To try the editor without touching the real repo, run the fake GitHub server with `node tests/fake-github.mjs`, then in the browser console on `http://127.0.0.1:<port>/admin.html` run `localStorage['mh-admin-api'] = 'http://127.0.0.1:8787'` and sign in with the token `test-token`.

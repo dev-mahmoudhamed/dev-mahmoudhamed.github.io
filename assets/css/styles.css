@@ -946,6 +946,14 @@ main:has(> .contact:last-child) + .site-footer { border-top: 0; }
   font-weight: 500;
 }
 .prose blockquote p { margin: 0; }
+.prose img { display: block; width: 100%; height: auto; margin: 1.6em 0; border-radius: 10px; }
+.prose hr { margin: 2em 0; border: 0; border-top: 1px solid var(--rule); }
+.prose .table-wrap { margin: 1.6em 0; overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+.prose th,
+.prose td { padding: 8px 12px; border: 1px solid var(--rule); text-align: start; vertical-align: top; }
+.prose th { background: var(--surface-2); font-weight: 600; }
+.loading { color: var(--ink-3); list-style: none; }
 
 .prose code {
   padding: 0.12em 0.36em;
